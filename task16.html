@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 16. Рекурсивная функция — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Глубина рекурсии, кэширование и способ через список.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html" class='active'>№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 16. Рекурсивная функция</h2>
+<p class="small">Глубина рекурсии, кэширование и способ через список.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p>Самый надёжный способ — <b>динамика через список</b>: <code>a[n] = (n+3)*a[n-2]</code>. Если всё же рекурсия: <code>setrecursionlimit</code> и <code>@lru_cache(None)</code> прямо перед функцией.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 16. Рекурсия
+# Способ 1 (рекомендую): список, без рекурсии
+a = [0] * 2029
+a[1] = a[2] = a[3] = 1
+for n in range(4, 2029):
+    a[n] = (n + 3) * a[n - 2]
+print(a[2028] // a[2024])
+
+# Способ 2: рекурсия с кэшем
+from functools import lru_cache
+from sys import setrecursionlimit
+setrecursionlimit(3000)
+
+@lru_cache(None)          # прямо перед функцией!
+def f(n):
+    if n &lt;= 3:
+        return 1
+    return (n + 3) * f(n - 2)
+
+print(f(2028) // f(2024))</code></pre></div>
+<a class="colab" data-colab="task16.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task16.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 31</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31362" data-answer="1767361596" data-type="number" data-number="16" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = (n+1) \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(42 038) + 3 \times F(42 037)) / F(42036) \)?</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31362" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1767361596</pre></details></article>
+<article class="task" data-id="k31224" data-answer="3077058080" data-type="number" data-number="16" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = (n-1) \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (3 \times F(32 028) - F(32 027)) / F(32026) \)?</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31224" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>3077058080</pre></details></article>
+<article class="task" data-id="k31154" data-answer="297838560" data-type="number" data-number="16" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = (n-1) \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(17 258) + 3 \times F(17 257)) / F(17 256) \)?</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31154" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>297838560</pre></details></article>
+<article class="task" data-id="k31123" data-answer="5243940" data-type="number" data-number="16" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = n \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(3238)/2 + F(3237)) / F(3236) \)?</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31123" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5243940</pre></details></article>
+<article class="task" data-id="k29970" data-answer="37861" data-type="number" data-number="16" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \) и \( G(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 3 \times G(n-3) + 7 \);<br />\( G(n) = n + 2 \), если \( n \leq 20 \).<br />\( G(n) = G(n-3) + 1 \), если \( n &gt; 20 \).<br />Чему равно значение выражения \( F(37811) \)?</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29970" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>37861</pre></details></article>
+<article class="task" data-id="k27628" data-answer="4084437" data-type="number" data-number="16" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = n \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(2024) - 5 \times F(2023)) / F(2022) \)?<br />В ответе запишите целую часть полученного числа</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27628" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4084437</pre></details></article>
+<article class="task" data-id="k27771" data-answer="4090506" data-type="number" data-number="16" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n = 1\);<br />\( F(n) = n \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(2024) - 2 \times F(2023)) / F(2022) \)?<br />В ответе запишите целую часть полученного числа</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27771" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4090506</pre></details></article>
+<article class="task" data-id="k28761" data-answer="24994270044009" data-type="number" data-number="16" data-wave="early" data-year="2026"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 3 \) при \(n &lt; 10\);<br />\( F(n) = (n+4) \times F(n - 5) \), если \( n \geq 10 \).<br />Чему равно значение выражения \( (F(257487) / 683 + 67 \times F(257477)) / F(257472) \)?<br />В ответе запишите целую часть полученного числа</p><div class="src">Досрочная волна 26 · <a href="https://kompege.ru/task?id=28761" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>24994270044009</pre></details></article>
+<article class="task" data-id="k23562" data-answer="24017" data-type="number" data-number="16" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \) и \( G(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = G(n-1) \);<br />\( G(n) = 3 \times n \), если \( n \leq 9 \).<br />\( G(n) = G(n-2) + 1 \), если \( n &gt; 9 \).<br />Чему равно значение выражения \( F(47995) \)?</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23562" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>24017</pre></details></article>
+<article class="task" data-id="k23375" data-answer="43032" data-type="number" data-number="16" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \) и \( G(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = G(n-1) + G(n-3) \);<br />\( G(n) = 3 \times n \), если \( n \leq 9 \).<br />\( G(n) = G(n-4) + 2 \), если \( n &gt; 9 \).<br />Чему равно значение выражения \( F(42999) \)?</p><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23375" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>43032</pre></details></article>
+<article class="task" data-id="k23275" data-answer="15588" data-type="number" data-number="16" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \) и \( G(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 2 \times (G(n-3) + 8) \);<br />\( G(n) = 2 \times n \), если \( n &lt; 10 \).<br />\( G(n) = G(n-2) + 1 \), если \( n \geq 10 \).<br />Чему равно значение выражения \( F(15548) \)?</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23275" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>15588</pre></details></article>
+<article class="task" data-id="k23200" data-answer="3" data-type="number" data-number="16" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = n \) при \(n \lt 10\);<br />\( F(n) = 3n + F(n - 3) \), если \( n \geq 10 \).<br />Чему равно значение выражения \( (F(6250) + 2 \times F(6244)) / F(6238) \)?<br />В ответе запишите целую часть полученного числа</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23200" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>3</pre></details></article>
+<article class="task" data-id="k20906" data-answer="1025661" data-type="number" data-number="16" data-wave="approve" data-year="2025"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:</p> <p>\( F(n) = 1\) при \(n = 1\);<br />\( F(n) = n \times F(n − 1) \), если \( n &gt; 1\).</p> <p>Чему равно значение выражения \( (F(2024) / 4 + F(2023)) / F(2022) \)?</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20906" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1025661</pre></details></article>
+<article class="task" data-id="k21415" data-answer="4250" data-type="number" data-number="16" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – целое число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \(n \leq 5\);<br />\( F(n) = n + F(n – 2) \), если \( n &gt; 5 \).<br />Чему равно значение выражения \( F(2126) – F(2122) \)?</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21415" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4250</pre></details></article>
+<article class="task" data-id="k17679" data-answer="582336" data-type="number" data-number="16" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \( n = 1\);<br />\( F(n) = (n-1) \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(2024)/7 - F(2023) )/F(2022) \)?</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17679" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>582336</pre></details></article>
+<article class="task" data-id="k17635" data-answer="4092528" data-type="number" data-number="16" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \( n = 1\);<br />\( F(n) = (n+1) \times F(n - 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(2024) - 3 \times F(2023) )/F(2022) \)?</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17635" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4092528</pre></details></article>
+<article class="task" data-id="k17557" data-answer="1019592" data-type="number" data-number="16" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \( n = 1\);<br />\( F(n) = 2 \times n \times F(n – 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (F(2024) / 16 - F(2023) )/F(2022) \)?</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17557" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1019592</pre></details></article>
+<article class="task" data-id="k17529" data-answer="8191127" data-type="number" data-number="16" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">18</span><div class="task-q"><p>Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:<br />\( F(n) = 1 \) при \( n = 1\);<br />\( F(n) = n \times F(n – 1) \), если \( n &gt; 1 \).<br />Чему равно значение выражения \( (2 \times F(2024) + F(2023) )/F(2022) \)?</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17529" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8191127</pre></details></article>
+<article class="task" data-id="k15331" data-answer="8098" data-type="number" data-number="16" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">19</span><div class="task-q"><p><a href="https://vk.com/inf.kege">(М. Ишимов)</a> Алгоритм вычисления значения функции \( F(n) \), где \( n \) – натуральное число, задан следующими соотношениями:<br />\(F(n) = 1, \) при \(n \leq 7, \)<br />\(F(n) = n + 2 + F(n - 1), \) если \(n &gt; 7\)</p> <p>Чему равно значение выражения \(F(2024) - F(2020)\)?</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15331" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8098</pre></details></article>
+<article class="task" data-id="k9839" data-answer="12114" data-type="number" data-number="16" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\) &mdash; натуральное число, задан следующими соотношениями:<br>\(F(n)=3\) при \(n&lt;3\);<br>\(F(n)=2\cdot n+5+F(n-2)\), если \(n \geq 3\).</p> <p>Чему равно значение выражения \(F(3027) - F(3023)\)?</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9839" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>12114</pre></details></article>
+<article class="task" data-id="k9785" data-answer="4048" data-type="number" data-number="16" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\) &ndash; натуральное число, задан следующими соотношениями:<br>\(F(n) = 7\) при \(n &lt; 7\);<br>\(F(n) = n + 1 + F(n &ndash; 2)\), если \(n \geq 7\).<br>Чему равно значение выражения \(F(2024) &ndash; F(2020)\)?</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9785" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4048</pre></details></article>
+<article class="task" data-id="k9747" data-answer="6069" data-type="number" data-number="16" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\) &ndash; натуральное число, задан следующими соотношениями:<br>\(F(n) = n\) при \(n &lt; 11\);<br>\(F(n) = n + F(n &ndash; 1)\), если \(n \geq 11\).<br>Чему равно значение выражения \(F(2024) - F(2021)\)?</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9747" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>6069</pre></details></article>
+<article class="task" data-id="k8520" data-answer="4049" data-type="number" data-number="16" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\) &ndash; натуральное число, задан&nbsp;<br>следующими соотношениями:&nbsp;<br>\(F(n) = n\) при \(n \geq 2025\);&nbsp;<br>\(F(n) = n +3 + F(n + 3)\), если \(n &lt; 2025\).&nbsp;<br>Чему равно значение выражения \(F(2018) &ndash; F(2022)\)?&nbsp;</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8520" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4049</pre></details></article>
+<article class="task" data-id="k1199" data-answer="32768" data-type="number" data-number="16" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&mdash; целое число, задан следующими соотношениями:</p> <p>\(F(n) = 1\) при \(n \leq 1\)<br>\(F(n) = 3 \times n + F(n-1)\) если \(n &gt; 1\) и при этом \(n\)&nbsp;чётно<br>\(F(n) = 2 \times F(n-2)\) если \(n &gt; 1\) и при этом \(n\) нечётно.</p> <p>Чему равно значение функции \(F(31)\)?</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1199" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>32768</pre></details></article>
+<article class="task" data-id="k1224" data-answer="4622" data-type="number" data-number="16" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&mdash; целое число, задан следующими соотношениями:</p> <p>\(F(n) = 1\) при \(n \leq 1\)<br>\(F(n) = 3 \times n + F(n-1)\) если \(n &gt; 1\) и при этом \(n\)&nbsp;чётно<br>\(F(n) = 2 \times F(n-3)\) если \(n &gt; 1\) и при этом \(n\)&nbsp;нечётно.</p> <p>Чему равно значение функции \(F(30)\)?</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1224" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4622</pre></details></article>
+<article class="task" data-id="k6751" data-answer="1510" data-type="number" data-number="16" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">26</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&mdash; натуральное число, задан следующими соотношениями:</p> <p>\(F(n)=2\) при \(n&lt;3\);<br>\(F(n)=F(n-2)-F(n-1)+2\), если \(n&gt;2\) и при этом \(n\) чётно;<br>\(F(n)=F(n-1)-F(n-2)-2\), если \(n&gt;2\) и при этом \(n\) нечётно;</p> <p>Чему равно значение функции \(F(29)\)?</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6751" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1510</pre></details></article>
+<article class="task" data-id="k7595" data-answer="1338" data-type="number" data-number="16" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">27</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&ndash; натуральное число, задан следующими соотношениями:</p> <p>\(F(n)=n\) , если \(n\geq 2025\),<br>\(F(n)=n+3+F(n+3)\), если \(n&lt;2025\).</p> <p>Чему равно значение выражения \(F(23)-F(21)\)?</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7595" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1338</pre></details></article>
+<article class="task" data-id="k7618" data-answer="2024" data-type="number" data-number="16" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">28</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где&nbsp;\(n\)<em>&nbsp;&ndash; </em>натуральное число, задан следующими соотношениями: &nbsp;</p> <p>\(F(n)=n\) при \(n \geq 2025\);</p> <p>\(F(n)=n+F(n+2)\), если \(n&lt;2025\).</p> <p>Чему равно значение выражения \(F(2022)-F(2023)\)?</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7618" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2024</pre></details></article>
+<article class="task" data-id="k3222" data-answer="58" data-type="number" data-number="16" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">29</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&ndash; натуральное число, задан следующими соотношениями:</p> <p>\(F(n)=2\) при \(n&lt;3\)<br>\(F(n) = F(n-1) + F(n-2) - n\) при \(n&gt;2\) и \(n\)&nbsp;- четно<br>\(F(n) = F(n-2) - F(n-1) + 2n\) при \(n&gt;2\) и \(n\) - нечетно</p> <p>Чему равно значение функции \(F(30)\)? В ответе запишите только целое число.</p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3222" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>58</pre></details></article>
+<article class="task" data-id="k4676" data-answer="6" data-type="number" data-number="16" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">30</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&ndash; натуральное число, задан следующими соотношениями:</p> <p>\(F(n)=1\) при \(n&lt;3\);<br>\(F(n)=2\times F(n-1)-F(n-2)\),если \(n&gt;2\) и при этом \(n\)&nbsp;чётно;<br>\(F(n)=F(n-1)-2\times F(n-2)-3\) если \(n&gt;2\) и при этом \(n\) нечётно.</p> <p>Чему равно значение функции \(F(15)\)?</p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4676" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>6</pre></details></article>
+<article class="task" data-id="k2936" data-answer="1444" data-type="number" data-number="16" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">31</span><div class="task-q"><p>Алгоритм вычисления значения функции \(F(n)\), где \(n\)&nbsp;&mdash; <strong>натуральное</strong> число, задан следующими соотношениями:</p> <p>\(F(n)=1\) при \(n=1\);<br>\(F(n) = 3 \times n + F(n - 2)\) если \(n&gt;1\) и при этом \(n\)&nbsp;нечётно,<br>\(F(n) = 4 \times F(n / 2)\) если \(n&gt;1\) и при этом \(n\) чётно.</p> <p>Чему равно значение функции \(F(42)\)?</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2936" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Считайте значения по возрастанию n в списке или включите @lru_cache. Используйте целое деление //.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1444</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

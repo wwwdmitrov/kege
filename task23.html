@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 23. Исполнитель: число программ — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Пути в графе состояний с запрещёнными точками.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html" class='active'>№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 23. Исполнитель: число программ</h2>
+<p class="small">Пути в графе состояний с запрещёнными точками.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p>Рекурсия <code>f(s, e)</code>: сколько способов дойти из <code>s</code> до <code>e</code>. Запрещённая точка возвращает 0, достигнутая цель — 1, дальше цели — 0. Если траектория должна содержать промежуточную точку, ответ = произведение <code>f(старт, точка) * f(точка, финиш)</code>.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 23. Исполнитель: сколько программ приводят к результату
+from functools import lru_cache
+
+# А) +1, +3, в квадрат; из 3 в 20, не заходя в 16
+@lru_cache(None)
+def f(s, e):
+    if s == 16:
+        return 0
+    if s == e:
+        return 1
+    if s &gt; e:
+        return 0
+    return f(s + 1, e) + f(s + 3, e) + f(s ** 2, e)
+
+print(f(3, 20) * f(20, 26))
+
+# Б) -2, -3, целая часть от деления на 5; из 41 в 5, не заходя в 20
+@lru_cache(None)
+def g(s, e):
+    if s == 20:
+        return 0
+    if s == e:
+        return 1
+    if s &lt; e:
+        return 0
+    return g(s - 2, e) + g(s - 3, e) + g(s // 5, e)
+
+print(g(41, 10) * g(10, 5))</code></pre></div>
+<a class="colab" data-colab="task23.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task23.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 30</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31367" data-answer="832" data-type="number" data-number="23" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавь 1</strong><br /><strong>B. Измени цифру</strong><br />Первая из этих команд увеличивает число на экране на 1. Вторая команда применяется только к числу, у которого в записи присутствует хотя бы одна цифра 1, и действует, заменяя число на экране числом, в котором каждая цифра 1 заменена на цифру 3.<br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 11 результатом является число 94?<br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br />Например, для программы <strong>АВА</strong> при исходном числе 13 траектория состоит из чисел 14, 34, 35.</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31367" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="sol"><summary>Решение</summary><pre>def f(c,e):<br /> p = str(c)<br /> if c&gt;e: return 0<br /> if c==e: return 1<br /> if '1' in p: return f(c+1,e)+f(int(p.replace('1','3')),e)<br /> else: return f(c+1,e)<br /><br />print(f(11,94))</pre></details><details class="answer"><summary>Показать ответ</summary><pre>832</pre></details></article>
+<article class="task" data-id="k31229" data-answer="480" data-type="number" data-number="23" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавь 1</strong><br /><strong>B. Измени цифру</strong><br />Первая из этих команд увеличивает число на экране на 1. Вторая команда применяется только к числу, у которого в записи присутствует хотя бы одна цифра 1, и действует, заменяя число на экране числом, в котором каждая цифра 1 заменена на цифру 3. Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 10 результатом является число 84?<br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например,</em> для программы <strong>АВА</strong> при исходном числе 13 траектория состоит из чисел 14, 34, 35.</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31229" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>480</pre></details></article>
+<article class="task" data-id="k31159" data-answer="1408" data-type="number" data-number="23" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавь 1</strong><br /><strong>B. Измени цифру</strong><br />Первая из этих команд увеличивает число на экране на 1. Вторая команда применяется только к числу, у которого в записи присутствует хотя бы одна цифра 1, и действует, заменяя число на экране числом, в котором каждая цифра 1 заменена на цифру 2.<br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 11 результатом является число 92? Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например</em>, для программы <strong>АВА</strong> при исходном числе 13 траектория состоит из чисел 14, 24, 25.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31159" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1408</pre></details></article>
+<article class="task" data-id="k31128" data-answer="35" data-type="number" data-number="23" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавь 1</strong><br /><strong>B. Поменяй местами</strong><br />Первая из этих команд увеличивает число на экране на 1. Вторая команда применяется только к числу, у которого цифра в разряде десятков по значению меньше цифры, стоящей в разряде единиц, и действует, заменяя число на экране числом, в котором цифры двух младших разрядов поменялись местами.<br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 100 результатом является число 150?<br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например</em>, для программы <strong>АВА</strong> при исходном числе 13 траектория состоит из чисел 14, 41, 42.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31128" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>35</pre></details></article>
+<article class="task" data-id="k29977" data-answer="153" data-type="number" data-number="23" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Вычесть 1</strong><br /><strong>B. Вычесть 3</strong><br /><strong>C. Найти целую часть от деления на 2</strong><br />Программа для исполнителя - это последовательность команд. Сколько существует программ, для которых при исходном числе 19 результатом является число 3, при этом траектория вычислений не содержит числа 9 и содержит 12?<br /><br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например,</em> для программы СВА при исходном числе 13 траектория состоит из чисел 6, 3, 2.</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29977" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>153</pre></details></article>
+<article class="task" data-id="k27633" data-answer="56" data-type="number" data-number="23" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Вычти 1</strong><br /><strong>B. Найди целую часть от деления на 2</strong><br />Первая из них уменьшает число на экране на 1, вторая заменяет число на экране на целую части от деления числа на 2. Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 40 результатом является 6, и при этом траектория вычислений содержит число 17?</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27633" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>56</pre></details></article>
+<article class="task" data-id="k27776" data-answer="60" data-type="number" data-number="23" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Вычти 1</strong><br /><strong>B. Найди целую часть от деления на 2</strong><br />Первая из них уменьшает число на экране на 1, вторая заменяет число на экране на целую части от деления числа на 2. Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 40 результатом является 6, и при этом траектория вычислений содержит число 16?</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27776" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>60</pre></details></article>
+<article class="task" data-id="k28764" data-answer="2716" data-type="number" data-number="23" data-wave="early" data-year="2026"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавить 1</strong><br /><strong>B. Прибавить 3</strong><br /><strong>C. Умножить на 2</strong><br />Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 2 результатом является число 25, и при этом траектория<br />вычислений содержит число 15 и не содержит 7?<br />Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы <strong>CBA</strong> при исходном числе 7 траектория состоит из чисел 14, 17, 18.</p><div class="src">Досрочная волна 2026 · <a href="https://kompege.ru/task?id=28764" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2716</pre></details></article>
+<article class="task" data-id="k23567" data-answer="72" data-type="number" data-number="23" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть две команды, которые обозначены латинскими буквами:<br /><strong>A. Вычти 2</strong><br /><strong>B. Найди целую часть от деления на 2</strong><br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 48 результатом является число 2, и при этом траектория вычислений содержит число 16?<br />Траектория вычислений программы это последовательность результатов выполнения всех команд программы.<br /><em>Например</em>, для программы АВВ при исходном числе 13 траектория состоит из чисел 11, 5, 2.</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23567" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>72</pre></details></article>
+<article class="task" data-id="k23380" data-answer="792" data-type="number" data-number="23" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавить 1</strong><br /><strong>B. Прибавить 2</strong><br /><strong>C. Умножить на 2</strong><br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 3 результатом является число 20, при этом траектория вычислений содержит число 7 и не содержит 10?</p> <p>Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например</em>, для программы <strong>СВА</strong> при исходном числе 7 траектория состоит из чисел 14, 16, 17.</p><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23380" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>792</pre></details></article>
+<article class="task" data-id="k23280" data-answer="69" data-type="number" data-number="23" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Вычесть 1</strong><br /><strong>B. Вычесть 4</strong><br /><strong>C. Найти целую часть от деления на 3</strong><br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 19 результатом является число 2, при этом траектория вычислений не содержит числа 8 и содержит 14?<br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например</em>, для программы <strong>СВА</strong> при исходном числе 22 траектория состоит из чисел 7, 3, 2.</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23280" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>69</pre></details></article>
+<article class="task" data-id="k23205" data-answer="212" data-type="number" data-number="23" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>Исполнитель преобразует число на экране. <br />У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Вычесть 1</strong><br /><strong>B. Вычесть 2</strong><br /><strong>C. Найти целую часть от деления на 3</strong><br />Программа для исполнителя - это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 19 результатом является число 4, при этом траектория вычислений содержит число 6 и не содержит 13?<br />Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br /><em>Например,</em> для программы <strong>СВА</strong> при исходном числе 13 траектория состоит из чисел 4, 2</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23205" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>212</pre></details></article>
+<article class="task" data-id="k17684" data-answer="30" data-type="number" data-number="23" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть две команды, которые обозначены латинскими буквами:<br />A. Вычти 2<br />B. Найти целую часть от деления на 2</p> <p class="MsoNormal">Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 38 результатом является число 2 и при этом траектория вычислений содержит число 10?</p> <p class="MsoNormal">Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br />Например, для программы ABB при исходном числе 13 траектория состоит из чисел 11, 5, 2.</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17684" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>30</pre></details></article>
+<article class="task" data-id="k17640" data-answer="54" data-type="number" data-number="23" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть две команды, которые обозначены латинскими буквами:<br />A. Вычти 2<br />B. Найти целую часть от деления на 2</p> <p class="MsoNormal">Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 32 результатом является число 1 и при этом тракетория вычислений содержит число 14?</p> <p class="MsoNormal">Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br />Например, для программы ABB при исходном числе 13 траектория состоит из чисел 11, 5, 2.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17640" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>54</pre></details></article>
+<article class="task" data-id="k17562" data-answer="14" data-type="number" data-number="23" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, которым присвоены номера:<br />A. Прибавить 1<br />B. Прибавить 2<br />C. Прибавить 3<br />Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, которые преобразуют число 5 в число 11, и при этом траектория вычислений содержит число 7?<br />Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы ACB при исходном числе 7 траектория состоит из чисел 8, 11, 13.</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17562" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>14</pre></details></article>
+<article class="task" data-id="k17534" data-answer="288" data-type="number" data-number="23" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p class="MsoNormal">Исполнитель преобразует число на экране.<br />У исполнителя есть две команды, которые обозначены латинскими буквами:<br />A. Вычти 1<br />B. Найти целую часть от деления на 2</p> <p class="MsoNormal">Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 30 результатом является число 1 и при этом тракетория вычислений содержит число 8?</p> <p class="MsoNormal">Траектория вычислений программы - это последовательность результатов выполнения всех команд программы.<br />Например, для программы ABB при исходном числе 10 траектория состоит из чисел 9, 4, 2.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17534" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>288</pre></details></article>
+<article class="task" data-id="k15338" data-answer="2" data-type="number" data-number="23" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть две команды, которым присвоены номера:<br />A. Прибавить 1<br />B. Умножить на 2<br />Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 4 результатом является число 15, и при этом траектория вычислений содержит числа 8 и 10? <br />Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы ABA при исходном числе 8 траектория состоит из чисел 9, 18, 19.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15338" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2</pre></details></article>
+<article class="task" data-id="k21420" data-answer="174034068" data-type="number" data-number="23" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">18</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, которые обозначены латинскими буквами:<br /><strong>A. Прибавить 1</strong><br /><strong>B. Прибавить 2</strong><br /><strong>C. Умножить на 2</strong><br />Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, которые преобразуют число 7 в число 51, и при этом траектория вычислений содержит числа 13 и 15, но не содержит числа 35?<br />Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы AСB при исходном числе 2 траектория состоит из чисел 3, 6, 8</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=21420" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>174034068</pre></details></article>
+<article class="task" data-id="k9844" data-answer="133" data-type="number" data-number="23" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">19</span><div class="task-q"><p>Исполнитель преобразует число на экране.&nbsp;У исполнителя есть три команды, которые обозначены латинскими буквами:</p> <p>А. Вычесть 1<br>В. Вычесть 3<br>С. Найти целую часть от деления на 2</p> <p>Программа для исполнителя &mdash; это последовательность команд.<br>Сколько существует программ, для которых при исходном числе 19 результатом является число 3, при этом траектория вычислений не содержит числа 7 и содержит 10?<br>Траектория вычислений программы &mdash; это последовательность результатов выполнения всех команд программы.<br>Например, для программы СВА при исходном числе 13 траектория будет состоять из чисел 6, 3, 2.</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9844" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>133</pre></details></article>
+<article class="task" data-id="k9790" data-answer="180" data-type="number" data-number="23" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>Исполнитель преобразует число на экране.&nbsp;У исполнителя есть три команды, которые обозначены латинскими буквами:</p> <p>А. Вычесть 1<br>В. Вычесть 2<br>С. Найти целую часть от деления на 3</p> <p>Программа для исполнителя &mdash; это последовательность команд.<br>Сколько существует программ, для которых при исходном числе 19 результатом является число 3, при этом траектория&nbsp;вычислений не содержит чисел 9 и 16?<br>Траектория вычислений программы &mdash; это последовательность результатов выполнения всех команд программы.<br>"Например, для программы СВА при исходном числе 13 траектория будет состоять из чисел 4, 2, 1.</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9790" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>180</pre></details></article>
+<article class="task" data-id="k9752" data-answer="90" data-type="number" data-number="23" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>Исполнитель преобразует число на экране.<br />У исполнителя есть три команды, обозначенные латинскими буквами:<br />A. Прибавить 2<br />B. Прибавить 3<br />C. Умножить на 2<br />Программа для исполнителя – это последовательность команд.<br />Сколько существует программ, для которых при исходном числе 3 результатом является число 25, и при этом траектория вычислений содержит число 10 и не содержит 17?<br />Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы CBA при исходном числе 7 траектория состоит из чисел 14, 17, 19.</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9752" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>90</pre></details></article>
+<article class="task" data-id="k8508" data-answer="350" data-type="number" data-number="23" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть три команды,&nbsp;которые обозначены латинскими буквами:<br><em><strong>A</strong></em>. Прибавить 1<br><em><strong>B</strong></em>. Прибавить 2<br><em><strong>C</strong></em>. Умножить на 2<br>Программа для исполнителя &ndash; это последовательность команд.&nbsp;Сколько существует программ, для которых при исходном числе 2 результатом&nbsp;является число 17, при этом траектория вычислений содержит число 9 и не&nbsp;содержит 12?<br>Траектория вычислений программы &ndash; это последовательность результатов&nbsp;выполнения всех команд программы. Например, для программы <em><strong>CBA</strong></em> при&nbsp;исходном числе 7 траектория состоит из чисел 14, 16, 17.</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8508" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>350</pre></details></article>
+<article class="task" data-id="k1204" data-answer="45" data-type="number" data-number="23" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>Исполнитель Май преобразует число на экране. У исполнителя есть две команды, которым присвоены номера:</p><p><br></p><p>1. Прибавить 1</p><p>2. Умножить на 2</p><p><br></p><p>Первая команда увеличивает число на экране на 1, вторая умножает его на 2. Программа для исполнителя Май — это последовательность команд.</p><p><br></p><p>Сколько существует программ, для которых при исходном числе 2 результатом является число 39 и при этом траектория вычислений содержит числа 7 и 16?</p><p><br></p><p>Траектория вычислений программы — это последовательность результатов выполнения всех команд программы. Например, для программы 121 при исходном числе 7 траектория будет состоять из чисел 8, 16, 17.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1204" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>45</pre></details></article>
+<article class="task" data-id="k1229" data-answer="60" data-type="number" data-number="23" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>Исполнитель Май преобразует число на экране. У исполнителя есть две команды, которым присвоены номера:</p><p><br></p><p>1. Прибавить 1</p><p>2. Умножить на 2</p><p><br></p><p>Первая команда увеличивает число на экране на 1, вторая умножает его на 2. Программа для исполнителя Май — это последовательность команд.</p><p><br></p><p>Сколько существует программ, для которых при исходном числе 2 результатом является число 45 и при этом траектория вычислений содержит числа 9 и 20?</p><p><br></p><p>Траектория вычислений программы — это последовательность результатов выполнения всех команд программы. Например, для программы 121 при исходном числе 7 траектория будет состоять из чисел 8, 16, 17.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1229" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>60</pre></details></article>
+<article class="task" data-id="k6756" data-answer="40" data-type="number" data-number="23" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>Исполнитель преобразует число на экране.</p><p>У исполнителя есть две команды, которые обозначены латинскими буквами:</p><p><br></p><p><strong>А. Вычти 2</strong></p><p><strong>В. Найди целую часть от деления на 2</strong></p><p><br></p><p>Первая из них уменьшает число на экране на 2, вторая заменяет число на экране на целую часть от деления числа на 2. Программа для исполнителя — это последовательность команд.</p><p><br></p><p>Сколько существует программ, для которых при исходном числе 40 результатом является число 2, и при этом траектория вычислений содержит число 10?</p><p><br></p><p>Траектория вычислений программы - это последовательность результатов выполнения всех команд программы. Например, для программы <strong>АВВ</strong> при исходном числе 13 траектория состоит из чисел 11, 5, 2.</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6756" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>40</pre></details></article>
+<article class="task" data-id="k7599" data-answer="200" data-type="number" data-number="23" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">26</span><div class="task-q"><p>Исполнитель Аллегро преобразует число на экране. У исполнителя есть три команды, которым присвоены номера: </p><p><br></p><p><strong>A.</strong> Прибавить 1 </p><p><strong>B.</strong> Прибавить 2 </p><p><strong>C.</strong> Умножить на 3 </p><p><br></p><p>Первая команда увеличивает число на экране на 1, вторая увеличивает число на 2, третья умножает его на 3. Программа для исполнителя Аллегро – это последовательность команд. Сколько существует программ, для которых при исходном числе 3 результатом является число 18 и при этом траектория вычислений содержит число 8, но не содержит число 13? </p><p><br></p><p>Траектория вычислений программы – это последовательность результатов выполнения всех команд программы. Например, для программы ABC при исходном числе 7 траектория будет состоять из чисел 8, 10, 30.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7599" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>200</pre></details></article>
+<article class="task" data-id="k7623" data-answer="12" data-type="number" data-number="23" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">27</span><div class="task-q"><p>Исполнитель преобразует число на экране. У исполнителя есть три команды, которым обозначены латинскими буквами:</p><p>	<strong><em>A</em>. Прибавить 1</strong></p><p>	<strong><em>B.</em> Умножить на 2</strong></p><p>	<strong><em>C.</em> Умножить на 3</strong></p><p>Программа для исполнителя – это последовательность команд.</p><p>Сколько существует программ, для которых при исходном числе 2 результатом является число 25, и при этом траектория вычислений содержит число 15, но не содержит число 11?</p><p>Траектория вычислений программы – это последовательность результатов выполнения всех команд программы.&nbsp;<em>Например</em>, для программы&nbsp;<strong><em>CBA</em></strong><em>&nbsp;</em>при исходном числе 3 траектория состоит из чисел 9, 18, 19.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7623" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>12</pre></details></article>
+<article class="task" data-id="k3227" data-answer="105" data-type="number" data-number="23" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">28</span><div class="task-q"><p>Исполнитель преобразует число, записанное на экране. У исполнителя есть две команды, которым присвоены номера:</p><p><strong>1. Прибавить 2</strong></p><p><strong>2. Умножить на 2</strong></p><p>Первая команда увеличивает число на экране на 2, вторая – вдвое.</p><p>Программа для исполнителя – это последовательность команд. Сколько существует таких программ, которые исходное число 1 преобразуют в число 52 и при этом траектория вычислений программы содержит число 16?</p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3227" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>105</pre></details></article>
+<article class="task" data-id="k4681" data-answer="30" data-type="number" data-number="23" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">29</span><div class="task-q"><p>Исполнитель преобразует число на экране.</p><p>У исполнителя есть две команды, которым присвоены номера:</p><p><strong>1. Прибавить 3</strong></p><p><strong>2. Умножить на 2</strong></p><p>Первая из них увеличивает число на экране на 3, вторая увеличивает число вдвое.</p><p>Программа для исполнителя – это последовательность команд.</p><p>Сколько существует программ, для которых при исходном числе 3 результатом является число 63, и при этом траектория вычислений содержит число 27?</p><p>Траектория вычислений программы – это последовательность результатов выполнения всех команд программы.</p><p>&nbsp;</p><p><em>Например</em>, для программы <strong>122</strong> при исходном числе 13 траектория состоит из чисел 16, 32, 64.</p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4681" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>30</pre></details></article>
+<article class="task" data-id="k2941" data-answer="30" data-type="number" data-number="23" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">30</span><div class="task-q"><p>Исполнитель преобразует число на экране.</p><p>У исполнителя есть две команды, которым присвоены номера:</p><p><strong>1. Прибавить 1</strong></p><p><strong>2. Умножить на 2</strong></p><p>Программа для исполнителя — это последовательность команд.</p><p>Сколько существует программ, для которых при исходном числе 2 результатом является число 32, и при этом траектория вычислений содержит число 12 и не содержит числа 15?</p><p>Траектория вычислений программы — это последовательность результатов выполнения всех команд программы.</p><p>Например, для программы 121 при исходном числе 7 траектория будет состоять из чисел 8, 16, 17.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2941" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Количество программ считайте рекурсией с @lru_cache, запрещённая точка возвращает 0.</p></details><details class="answer"><summary>Показать ответ</summary><pre>30</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

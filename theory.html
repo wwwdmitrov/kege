@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебная часть. Python для ЕГЭ: шпаргалка — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Короткие приёмы, которые закрывают большинство заданий, решаемых кодом.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html" class='active'>Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Учебная часть. Python для ЕГЭ: шпаргалка</h2>
+<p class="small">Короткие приёмы, которые закрывают большинство заданий, решаемых кодом.</p>
+<h2>С чего начать</h2>
+<p>Каждая страница задания устроена одинаково: <b>идея</b> → <b>готовый шаблон</b> → <b>практика</b> с автопроверкой. Сначала прочитайте идею и запустите шаблон на небольших числах, затем решайте задачи. Если не получается — откройте подсказку, а потом решение.</p>
+<p>Порядок изучения удобно выбрать от простого к сложному: № 2 и 8 (перебор) → № 5 и 14 (системы счисления) → № 16 и 23 (рекурсия) → № 17 (файлы) → № 13 (ipaddress) → № 15 (логика с параметром) → № 19–21 (игры) → № 25 (делители и маски).</p>
+<h2>Минимум Python</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># циклы и диапазоны
+for i in range(1, 11):          # 1, 2, ..., 10
+    print(i)
+
+# срезы строк
+s = &#x27;1234567&#x27;
+print(s[:3], s[-3:], s[::-1])   # 123 567 7654321
+
+# целочисленное деление и остаток
+print(17 // 5, 17 % 5)          # 3 2
+
+# системы счисления
+print(bin(13), oct(13), hex(13))        # 0b1101 0o15 0xd
+print(int(&#x27;1101&#x27;, 2), int(&#x27;210&#x27;, 3))    # 13 21
+
+# список и генератор
+a = [int(x) for x in &#x27;3 1 4 1 5&#x27;.split()]
+print(sum(a), max(a), sorted(a))</code></pre></div>
+<h2>Перебор без вложенных циклов</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>from itertools import product
+
+alf = &#x27;РАЗГ&#x27;
+cnt = 0
+for a, b, c in product(alf, repeat=3):
+    word = a + b + c
+    if word[0] in &#x27;РЗГ&#x27;:
+        cnt += 1
+print(cnt)</code></pre></div>
+<p>Для номеров слов и чисел важен <b>порядок перебора</b>: он должен совпадать с алфавитным (или числовым) порядком из условия. Счётчик увеличивайте до проверки условия, если нужен номер слова.</p>
+<h2>Функции, рекурсия и кэш</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>from functools import lru_cache
+from sys import setrecursionlimit
+setrecursionlimit(10000)
+
+@lru_cache(None)        # без кэша рекурсия будет считать слишком долго
+def f(n):
+    if n &lt; 3:
+        return 1
+    return f(n - 1) + f(n - 2)
+
+print(f(30))</code></pre></div>
+<p>В задании 16 глубокая рекурсия часто заменяется списком: <code>a = [0] * 3000</code>, затем цикл <code>for n in range(...)</code>. Это быстрее и не упирается в предел глубины.</p>
+<h2>Файлы (задание 17)</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>with open(&#x27;17.txt&#x27;) as f:
+    a = [int(x) for x in f]
+
+print(len(a), min(a), max(a))
+
+# тройки подряд
+ans = []
+for i in range(len(a) - 2):
+    t = a[i:i + 3]
+    if sum(t) % 2 == 0:
+        ans.append(sum(t))
+print(len(ans), max(ans) if ans else 0)</code></pre></div>
+<p>Файл <code>17.txt</code> кладите рядом со скриптом. В Colab — левое меню «Файлы» → «Загрузить». В карточке задачи есть кнопка скачивания.</p>
+<h2>Полезные модули</h2>
+<ul><li><code>fnmatch.fnmatch(str(n), '1?6154*1')</code> — проверка шаблона в № 25.</li><li><code>ipaddress.ip_network('адрес/маска', 0)</code> — сеть, маска и перебор хостов в № 13.</li><li><code>math.gcd(a, b)</code> — наибольший общий делитель.</li><li><code>collections.Counter</code> — подсчёт повторов (буквы, числа).</li><li><code>itertools.product / permutations / combinations</code> — перебор без ручных циклов.</li></ul>
+<h2>Логика: частые ловушки</h2>
+<ul><li>Присваивание — <code>=</code>, сравнение — <code>==</code>.</li><li><code>not</code> сильнее <code>and</code>, а <code>and</code> сильнее <code>or</code>. Сомневаетесь — ставьте скобки.</li><li>Импликация <code>A → B</code> записывается как <code>A &lt;= B</code> (если A, то B).</li><li>В № 2 сравнивайте <b>всю</b> формулу целиком: лишние или недостающие скобки меняют таблицу истинности.</li></ul>
+<h2>Чек-лист на экзамене</h2>
+<ul><li>Прочитайте, <b>что именно</b> просят вывести: значения переменных, количество, минимальное/максимальное число, пару чисел.</li><li>Проверьте границы перебора: <code>range(1, 101)</code> не включает 101.</li><li>Для отрицательных чисел используйте <code>abs()</code>, если важна длина записи.</li><li>Перед сдачей прогоните шаблон на маленьком примере и сверьте с ручным счётом.</li><li>Сохраняйте ответ в том формате, который просят: без лишних пробелов и слов.</li></ul>
+<div class="warn">Шаблон — это только заготовка. В каждой задаче меняйте условие, границы и проверку под конкретный текст. Ответ, полученный на чужом примере, автоматически не переносится.</div>
+</main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

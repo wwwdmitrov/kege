@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 25. fnmatch и делители — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Поиск чисел по шаблону и разложение на делители.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html" class='active'>№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 25. fnmatch и делители</h2>
+<p class="small">Поиск чисел по шаблону и разложение на делители.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p><code>fnmatch(str(n), '1?6154*1')</code> проверяет шаблон: <code>?</code> — ровно один символ, <code>*</code> — любое количество. Делители ищём до <code>sqrt(n)</code>, добавляя сразу пару <code>i</code> и <code>n//i</code>.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 25. Шаблоны в числах + делители
+from fnmatch import fnmatch
+
+def divs(n):
+    &quot;&quot;&quot;Все делители числа n (sorted).&quot;&quot;&quot;
+    res = set()
+    for i in range(1, int(n ** 0.5) + 1):
+        if n % i == 0:
+            res.add(i)
+            res.add(n // i)
+    return sorted(res)
+
+for n in range(1987, 10**10 + 1, 1987):
+    if fnmatch(str(n), &#x27;1?6154*1&#x27;):
+        print(n, n // 1987)</code></pre></div>
+<a class="colab" data-colab="task25.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task25.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 32</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31369" data-answer="2726706667 6703
+2726714689 967
+2726723191 51767
+2726723341 16267
+2726730289 67" data-type="set" data-number="25" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 2 726 695 891, в порядке возрастания и ищет среди них числа, являющиеся произведением ровно двух простых множителей, не обязательно различных, каждый из которых содержит в своей записи ровно одну комбинацию цифр 67.<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из них соответствующий наименьший из найденных множителей.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31369" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="sol"><summary>Решение</summary><pre>def p(x):<br /> for i in range(2,int(x**0.5)+1):<br /> if x%i==0:<br /> return [i]+p(x//i)<br /> return [x]<br /><br />for x in range(2_726_695_892,2_800_000_000):<br /> d = p(x)<br /> if len(d)==2 and str(d[0]).count('67')==1 and str(d[1]).count('67')==1:<br /> print(x,min(d))</pre></details><details class="answer"><summary>Показать ответ</summary><pre>2726706667 6703
+2726714689 967
+2726723191 51767
+2726723341 16267
+2726730289 67</pre></details></article>
+<article class="task" data-id="k31231" data-answer="1104293251 16691
+1104315547 1669
+1104332237 1669
+1104342251 1669
+1104352547 163" data-type="set" data-number="25" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 1 104 285 717, в порядке возрастания и ищет среди них числа, представляющие собой произведение двух простых множителей, не обязательно различных, каждый из которых содержит в своей записи ровно одну комбинацию цифр 16.<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из них соответствующий наименьший из найденных множителей.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31231" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="sol"><summary>Решение</summary><pre>def p(x):<br /> for i in range(2,int(x**0.5)+1):<br /> if x%i==0:<br /> return [i]+p(x//i)<br /> return [x]<br /><br />for x in range(1_104_285_718,1_200_000_000):<br /> d = p(x)<br /> if len(d)==2 and str(d[0]).count('16')==1 and\<br /> str(d[1]).count('16')==1:<br /> print(x, min(d))</pre></details><details class="answer"><summary>Показать ответ</summary><pre>1104293251 16691
+1104315547 1669
+1104332237 1669
+1104342251 1669
+1104352547 163</pre></details></article>
+<article class="task" data-id="k31161" data-answer="8117601578 1117817
+8117603854 11117
+8117607130 811760711
+8117608904 1014701111
+8117611292 111119" data-type="set" data-number="25" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>Пусть М - разность максимального и минимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение М считается равным нулю. Напишите программу, которая перебирает целые числа, большие 8 117 600 756, в порядке возрастания и ищет среди них такие, для которых М является простым числом и в своей записи содержит не менее четырёх цифр 1.<br />В ответе запишите в первом столбце таблицы первые 5 найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения М.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31161" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="sol"><summary>Решение</summary><pre>def p(x):<br /> for i in range(2,int(x**0.5)+1):<br /> if x%i==0:<br /> return [i]+p(x//i)<br /> return [x]<br /><br />for x in range(8_117_600_757,8_200_000_000):<br /> d = p(x)<br /> if len(d)&gt;1:<br /> M = max(d)-min(d)<br /> if str(M).count('1')&gt;=4 and len(p(M))==1:<br /> print(x,M)</pre></details><details class="answer"><summary>Показать ответ</summary><pre>8117601578 1117817
+8117603854 11117
+8117607130 811760711
+8117608904 1014701111
+8117611292 111119</pre></details></article>
+<article class="task" data-id="k31130" data-answer="2626696861 6793
+2626700987 1567
+2626704089 167
+2626711691 2267
+2626713493 67" data-type="set" data-number="25" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 2 626 695 891, в порядке возрастания и ищет среди них числа, представленные в виде произведения ровно двух простых множителей, не обязательно различных, каждый из которых ровно<br />один раз содержит в своей записи 67 (67 - идущие подряд друг за другом в указанном порядке цифры 6 и 7).<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из них соответствующий наименьший найденный множитель.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31130" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="sol"><summary>Решение</summary><pre>def f(x):<br /> for i in range(2, int(x**0.5)+1):<br /> if x%i==0:<br /> return [i]+f(x//i)<br /> return [x]<br />for x in range(2_626_695_892,2_700_000_000):<br /> d = f(x)<br /> if len(d)==2 and str(d[0]).count('67')==1 and str(d[1]).count('67')==1:<br /> print(x,min(d))</pre></details><details class="answer"><summary>Показать ответ</summary><pre>2626696861 6793
+2626700987 1567
+2626704089 167
+2626711691 2267
+2626713493 67</pre></details></article>
+<article class="task" data-id="k31134" data-answer="8007495062 615679
+8007495772 5671033
+8007531302 856789
+8007532410 5679103
+8007559070 1567039" data-type="set" data-number="25" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>Пусть М - сумма минимального максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение М считается равным нулю. Напишите программу, которая перебирает целые числа, большие 8 007 494 154, в порядке возрастания и ищет среди них такие, для которых М больше 80 000, является простым числом и в своём написании содержит последовательность цифр 567 (567 - идущие подряд друг за другом в указанном порядке цифры 5, 6 и 7) ровно один раз.<br />В ответе запишите в первом столбце таблицы первые 5 найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения М.<br /><em>Например,</em> для числа 49 M = 14; для числа 42 M = 9.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31134" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="sol"><summary>Решение</summary><pre>def f(x):<br /> for i in range(2, int(x**0.5)+1):<br /> if x%i==0:<br /> return [i]+f(x//i)<br /> return [x]<br /><br />for x in range(8_007_494_155,8_300_000_000):<br /> d = f(x)<br /> if len(d)&gt;1:<br /> M = max(d)+min(d)<br /> if M&gt;80_000 and str(M).count('567')==1 and len(f(M))==1:<br /> print(x,M)</pre></details><details class="answer"><summary>Показать ответ</summary><pre>8007495062 615679
+8007495772 5671033
+8007531302 856789
+8007532410 5679103
+8007559070 1567039</pre></details></article>
+<article class="task" data-id="k26557" data-answer="7800610 780063
+7801042 8463
+7801312 1863
+7801916 8163
+7802032 69663" data-type="set" data-number="25" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p class="MsoNormal">Пусть <em>M</em> – сумма минимального и максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение <em>M</em> считается равным нулю.</p> <p class="MsoNormal">Напишите программу, которая перебирает целые числа, бо́льшие 7 800 000, в порядке возрастания и ищет среди них такие, для которых <em>M</em> оканчивается на 63 и кратно общему количеству различных простых делителей числа. В ответе запишите в первом столбце таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце – соответствующие им значения <em>M</em>.</p> <p class="MsoNormal"><em>Например</em>, для числа 14 <em>М</em> = 2 + 7 = 9.</p> <p class="MsoNormal">Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=26557" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>7800610 780063
+7801042 8463
+7801312 1863
+7801916 8163
+7802032 69663</pre></details></article>
+<article class="task" data-id="k27635" data-answer="1237356 7236
+10231956 59836
+12232656 71536
+14233356 83236
+16234056 94936
+18234756 106636" data-type="set" data-number="25" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:<br />– символ «?» означает ровно одну произвольную цифру;<br />– символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.<br />Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br />Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 1*23??56, делящиеся на 171 без остатка.<br />В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце – соответствующие им результаты деления этих чисел на 171.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27635" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1237356 7236
+10231956 59836
+12232656 71536
+14233356 83236
+16234056 94936
+18234756 106636</pre></details></article>
+<article class="task" data-id="k27778" data-answer="1202156 4436
+12001506 44286
+12131586 44766
+12421556 45836
+12711526 46906" data-type="set" data-number="25" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:<br />– символ «?» означает ровно одну произвольную цифру;<br />– символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.<br />Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br />Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 12??15*6, делящиеся на 271 без остатка.<br />В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце – соответствующие им результаты деления этих чисел на 271.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27778" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1202156 4436
+12001506 44286
+12131586 44766
+12421556 45836
+12711526 46906</pre></details></article>
+<article class="task" data-id="k23569" data-answer="6086089 2467
+6086161 3673
+6087281 9467
+6087317 36451
+6087727 2683" data-type="set" data-number="25" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 6 086 055, в порядке возрастания и ищет среди них числа, представленные в виде произведено двух простых множителей, не обязательно различных, каждый из которых содержит в своей записи ровно одну цифру 6.<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из них соответствующий наибольший из найденных множителей.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23569" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>6086089 2467
+6086161 3673
+6087281 9467
+6087317 36451
+6087727 2683</pre></details></article>
+<article class="task" data-id="k23382" data-answer="6651241 2579
+6651262 3325631
+6651286 3325643
+6651314 3325657
+6651347 289189" data-type="set" data-number="25" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 6 651 220, в порядке возрастания и ищет среди них числа, представленные в виде произведения ровно двух простых множителей, не обязательно различных, каждый из которых содержит в своей записи ровно одну цифру 2.<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из чисел соответствующий им наибольший из найденных множителей.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23382" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>6651241 2579
+6651262 3325631
+6651286 3325643
+6651314 3325657
+6651347 289189</pre></details></article>
+<article class="task" data-id="k23282" data-answer="5400042 900009
+5400420 90009
+5400866 158851
+5406116 1351531
+5406420 90109" data-type="set" data-number="25" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>Пусть М - сумма минимального и максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение М считается равным нулю.<br />Напишите программу, которая перебирает целые числа, большие 5 400 000, в порядке возрастания и ищет среди них такие, для которых М больше 60 000 и является палиндромом, т.е. одинаково читается слева направо и справа налево. В ответе запишите в первом столбце<br />таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения М.<br /><em>Например</em>, для числа 298 M = 2 + 149 = 151.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23282" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>5400042 900009
+5400420 90009
+5400866 158851
+5406116 1351531
+5406420 90109</pre></details></article>
+<article class="task" data-id="k23207" data-answer="1324795 264959
+1324801 1151
+1324903 2543
+1325015 265003
+1325029 5279" data-type="set" data-number="25" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 1 324 727, в порядке возрастания и ищет среди них числа, представленные в виде произведения ровно двух простых множителей, не обязательно различных, каждый из которых содержит в своей записи ровно одну цифру 5.<br />В ответе в первом столбце таблицы запишите первые 5 найденных чисел в порядке возрастания, а во втором столбце - для каждого из чисел наибольший из соответствующих им найденных множителей.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23207" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1324795 264959
+1324801 1151
+1324903 2543
+1325015 265003
+1325029 5279</pre></details></article>
+<article class="task" data-id="k20814" data-answer="500014 250009
+500038 495289
+500040 1170359
+500054 250029
+500058 667289" data-type="set" data-number="25" data-wave="approve" data-year="2025"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>Пусть R - сумма различных натуральных делителей целого числа, не считая единицы и самого числа.<br />Напишите программу, которая перебирает целые числа, большие 500 000, в порядке возрастания и ищет среди них такие, для которых R оканчивается на цифру 9.<br />В ответе запишите в первом столбце таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения R.<br /><br />Например, для числа 20 R = 2 + 4 + 5 + 10 = 21.</p> <p>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20814" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>500014 250009
+500038 495289
+500040 1170359
+500054 250029
+500058 667289</pre></details></article>
+<article class="task" data-id="k21422" data-answer="1125003 467
+1125006 97
+1125009 17
+1125011 3187
+1125012 177" data-type="set" data-number="25" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, бóльшие 1 125 000, в порядке возрастания и ищет среди них такие, у которых<br />есть натуральный делитель, оканчивающийся на цифру 7 и не равный ни самому числу, ни числу 7. В ответе запишите в первой строке таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце – наименьший делитель для каждого из них, оканчивающийся цифрой 7, не равный ни самому числу, ни числу 7.</p> <p><br />Количество строк в таблице для ответа избыточно. </p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21422" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1125003 467
+1125006 97
+1125009 17
+1125011 3187
+1125012 177</pre></details></article>
+<article class="task" data-id="k17686" data-answer="700002 27
+700003 37
+700005 6087
+700007 77
+700008 29167" data-type="set" data-number="25" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 700 000, в порядке возрастания и ищет среди них такие, у которых есть натуральный делитель, оканчивающийся на цифру 7 и не равный ни самому числу, ни числу 7. Выведите первые пять найденных чисел и для каждого - соответствующий наименьший делитель, оканчивающийся на цифру 7, не равный ни самому числу, ни числу 7.<br />Формат вывода: для каждого из пяти найденных чисел в отдельной строке сначала выводится само число, затем - значение наименьшего делителя, оканчивающегося на цифру 7, не равного ни самому числу, ни числу 7.<br />Строки выводятся в порядке возрастания найденных чисел.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17686" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>700002 27
+700003 37
+700005 6087
+700007 77
+700008 29167</pre></details></article>
+<article class="task" data-id="k17642" data-answer="800001 309
+800003 47059
+800004 409
+800006 269
+800007 39" data-type="set" data-number="25" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p>Напишите программу, которая перебирает целые числа, большие 800000, в порядке возрастания и ищет среди них такие, у которых есть натуральный делитель, оканчивающийся на цифру 9 и не равный ни самому числу, ни числу 9. В ответе запишите в первом столбце таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце — соответствующий минимальный делитель для каждого числа, оканчивающийся цифрой 9, не равный ни самому числу, ни числу 9.<br />Строки выводятся в порядке возрастания найденных чисел.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17642" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>800001 309
+800003 47059
+800004 409
+800006 269
+800007 39</pre></details></article>
+<article class="task" data-id="k17564" data-answer="700004 350004
+700009 41194
+700023 233344
+700024 350014
+700044 350024" data-type="set" data-number="25" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p>Пусть М – сумма минимального и максимального натуральных делителей целого числа, не считая единицы и самого числа. Если таких делителей у числа нет, то считаем значение М равным нулю.<br />Напишите программу, которая перебирает целые числа, большие 700 000, в порядке возрастания и ищет среди них такие, для которых М оканчивается на 4. В ответе запишите в первом столбце таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения М.<br />Например, для числа 20 М = 2 + 10 = 12.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17564" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>700004 350004
+700009 41194
+700023 233344
+700024 350014
+700044 350024</pre></details></article>
+<article class="task" data-id="k17536" data-answer="800004 400004
+800009 114294
+800013 266674
+800024 400014
+800033 61554" data-type="set" data-number="25" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">18</span><div class="task-q"><p>Пусть М — сумма минимального и максимального натуральных делителей целого числа, не считая единицы и самого числа. Если таких делителей у числа нет, то значение М считается равным нулю. <br />Напишите программу, которая перебирает целые числа, большие 800 000, в порядке возрастания и ищет среди них такие, для которых значение М оканчивается на 4. В ответе запишите в первом столбце таблицы первые пять найденных чисел в порядке возрастания, а во втором столбце - соответствующие им значения M.</p> <p>Например, для числа 20 M = 2 + 10 = 12.</p> <p>Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17536" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>800004 400004
+800009 114294
+800013 266674
+800024 400014
+800033 61554</pre></details></article>
+<article class="task" data-id="k15340" data-answer="158232272 78178
+1100232232 543593
+1170232272 578178
+1353232232 668593
+1423232272 703178
+1606232232 793593
+1676232272 828178
+1859232232 918593
+1929232272 953178" data-type="set" data-number="25" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">19</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:<br />1) символ «?» означает ровно одну произвольную цифру;<br />2) символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.<br />Например, маске 123*4?5 соответствуют числа 123405 и 12300405. Среди натуральных чисел, не превышающих 10<sup>10</sup>, найдите все числа, соответствующие маске 1*2322?2, делящиеся на 2024 без остатка.<br />В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце – соответствующие им результаты деления этих чисел на 2024.<br />Количество строк в таблице для ответа избыточно.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15340" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>158232272 78178
+1100232232 543593
+1170232272 578178
+1353232232 668593
+1423232272 703178
+1606232232 793593
+1676232272 828178
+1859232232 918593
+1929232272 953178</pre></details></article>
+<article class="task" data-id="k9846" data-answer="1253475 619
+12103425 5977
+12593475 6219
+12913425 6377" data-type="set" data-number="25" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также&nbsp;могут встречаться следующие символы:<br>&mdash; символ &laquo;?&raquo; означает ровно одну произвольную цифру;<br>&mdash; символ &laquo;*&raquo; означает любую последовательность цифр&nbsp;произвольной длины; в том числе &laquo;*&raquo; может задавать&nbsp;и пустую последовательность.<br>Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 12*34?5, делящиеся на 2025 без остатка.<br>В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце &mdash; соответствующие им результаты деления этих чисел на 2025.<br>Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9846" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1253475 619
+12103425 5977
+12593475 6219
+12913425 6377</pre></details></article>
+<article class="task" data-id="k9792" data-answer="10022676 5212
+12522576 6512
+15022476 7812
+17522376 9112
+19829976 10312" data-type="set" data-number="25" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также&nbsp;могут встречаться следующие символы:<br>&mdash; символ &laquo;?&raquo; означает ровно одну произвольную цифру;<br>&mdash; символ &laquo;*&raquo; означает любую последовательность цифр&nbsp;произвольной длины; в том числе &laquo;*&raquo; может задавать&nbsp;и пустую последовательность.<br>Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 1*2??76, делящиеся на 1923 без остатка.<br>В ответе запишите в первом столбце таблицы все найденные числа&nbsp;в порядке возрастания, а во втором столбце &mdash; соответствующие им&nbsp;результаты деления этих чисел на 1923.<br>Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9792" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>10022676 5212
+12522576 6512
+15022476 7812
+17522376 9112
+19829976 10312</pre></details></article>
+<article class="task" data-id="k9754" data-answer="321657 159
+34105757 16859
+35117257 17359
+36128757 17859
+37140257 18359
+38151757 18859
+39163257 19359" data-type="set" data-number="25" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также&nbsp;могут встречаться следующие символы:<br>1) символ &laquo;?&raquo; означает ровно одну произвольную цифру;<br>2) символ &laquo;*&raquo; означает любую последовательность цифр&nbsp;произвольной длины; в том числе &laquo;*&raquo; может задавать и&nbsp;пустую последовательность.<br>Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа,&nbsp;соответствующие маске 3?1*57, делящиеся на 2023 без остатка.<br>В ответе запишите в первом столбце таблицы все найденные числа в&nbsp;порядке возрастания, а во втором столбце &ndash; соответствующие им&nbsp;результаты деления этих чисел на 2023.<br>Количество строк в таблице для ответа избыточно.</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9754" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>321657 159
+34105757 16859
+35117257 17359
+36128757 17859
+37140257 18359
+38151757 18859
+39163257 19359</pre></details></article>
+<article class="task" data-id="k8511" data-answer="1278156 5052
+12531596 49532
+12741586 50362
+12951576 51192" data-type="set" data-number="25" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут&nbsp;встречаться следующие символы:<br>&ndash; символ &laquo;?&raquo; означает ровно одну произвольную цифру;<br>&ndash; символ &laquo;*&raquo; означает любую последовательность цифр произвольной длины;&nbsp;в том числе &laquo;*&raquo; может задавать и пустую последовательность.<br>Например, маске 123*4?5 соответствуют числа 123405 и 12300405.<br>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 12??15*6, делящиеся на 253 без остатка.<br>В ответе запишите в первом столбце таблицы все найденные числа в порядке&nbsp;возрастания, а во втором столбце &ndash; соответствующие им результаты деления&nbsp;этих чисел на 253.<br>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8511" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1278156 5052
+12531596 49532
+12741586 50362
+12951576 51192</pre></details></article>
+<article class="task" data-id="k1206" data-answer="350308 26951
+350321 630
+350333 138
+350345 6198
+350355 16172
+350367 8984" data-type="set" data-number="25" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>Напишите программу, которая ищет среди целых чисел, превышающих 350300, первые шесть чисел, удовлетворяющих условию: сумма всех различных делителей числа, отличных от 1 и самого числа, кратна 13.</p><p><br></p><p>В ответе запишите эти шесть пар чисел в порядке возрастания первого числа в паре: число, для каждого такого числа частное от деления на 13 суммы его различных делителей (исключая 1 и само число).</p><p><br></p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1206" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>350308 26951
+350321 630
+350333 138
+350345 6198
+350355 16172
+350367 8984</pre></details></article>
+<article class="task" data-id="k1231" data-answer="250212 125108
+250458 125231
+250593 83534
+250621 35810
+250704 125354" data-type="set" data-number="25" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>Напишите программу, которая ищет среди целых чисел, превышающих 250200, первые пять чисел, удовлетворяющих условию: сумма максимального и минимального различных делителей, отличных от единицы и самого числа, при делении на 123 даёт остаток 17.</p><p><br /></p><p>В ответе запишите пять пар чисел в порядке возрастания первых чисел в паре: число и сумму максимального и минимального делителей этого числа.</p><p><br /></p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1231" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>250212 125108
+250458 125231
+250593 83534
+250621 35810
+250704 125354</pre></details></article>
+<article class="task" data-id="k6758" data-answer="22544301 980187
+23544341 1023667
+24544381 1067147
+28544311 1241057
+29544351 1284537" data-type="set" data-number="25" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">26</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:</p><p><br></p><p>— символ «?» означает ровно одну произвольную цифру;</p><p>— символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.</p><p><br></p><p><em>Например</em>, маске 123*4?5 соответствуют числа 123405 и 12300405.</p><p><br></p><p>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 2*5443?1, делящиеся на 23 без остатка.</p><p>В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце — соответствующие им результаты деления этих чисел на 23.</p><p><br></p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6758" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>22544301 980187
+23544341 1023667
+24544381 1067147
+28544311 1241057
+29544351 1284537</pre></details></article>
+<article class="task" data-id="k7601" data-answer="1271361 4657
+12633621 46277
+12663651 46387
+12693681 46497" data-type="set" data-number="25" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">27</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы: </p><p><br></p><p>– символ «?» означает ровно одну произвольную цифру; </p><p>– символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность. </p><p><br></p><p>Например, маске 123*4?5 соответствуют числа 123405 и 12300405. Среди натуральных чисел, не превышающих 10<sup>8</sup> , найдите все числа, соответствующие маске 12??36*1, делящиеся на 273 без остатка. В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце – соответствующие им результаты деления этих чисел на 273. </p><p><br></p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7601" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1271361 4657
+12633621 46277
+12663651 46387
+12693681 46497</pre></details></article>
+<article class="task" data-id="k7625" data-answer="1117456 5296
+11034456 52296
+11224356 53196
+11414256 54096
+11604156 54996
+11794056 55896" data-type="set" data-number="25" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">28</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:</p><p>–&nbsp;&nbsp;&nbsp;символ «?» означает ровно одну произвольную цифру;</p><p>–&nbsp;символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.</p><p><em>Например,&nbsp;</em>маске 123*4?5 соответствуют числа 123405 и 12300405.</p><p>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 11??4*56, делящиеся на 211 без остатка.</p><p>В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце – соответствующие им результаты деления этих чисел на 211.</p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7625" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>1117456 5296
+11034456 52296
+11224356 53196
+11414256 54096
+11604156 54996
+11794056 55896</pre></details></article>
+<article class="task" data-id="k3229" data-answer="123450668 7261804
+123451688 7261864
+123456618 7262154
+123457638 7262214
+123458658 7262274
+123459678 7262334" data-type="set" data-number="25" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">29</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:</p> <p>— символ «?» означает ровно одну произвольную цифру;</p> <p>— символ «*» означает любую последовательность цифр произвольной длины; в том числе «*» может задавать и пустую последовательность.</p> <p>Среди натуральных чисел, не превышающих 10<sup>9</sup>, найдите все числа, соответствующие маске 12345?6?8 и делящиеся на 17 без остатка. В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце — соответствующие им частные от деления на 17.</p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3229" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>123450668 7261804
+123451688 7261864
+123456618 7262154
+123457638 7262214
+123458658 7262274
+123459678 7262334</pre></details></article>
+<article class="task" data-id="k4683" data-answer="20123486 543878
+23123446 624958
+26123406 706038" data-type="set" data-number="25" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">30</span><div class="task-q"><p>Назовём маской числа последовательность цифр, в которой также могут встречаться следующие символы:</p> <p>&ndash; символ &laquo;?&raquo; означает ровно одну произвольную цифру;<br>&ndash; символ &laquo;*&raquo; означает любую последовательность цифр&nbsp;произвольной длины; в том числе &laquo;*&raquo; может задавать и пустую последовательность.</p> <p>Например, маске 123*4?5 соответствуют числа 123405 и 12300405.</p> <p>Среди натуральных чисел, не превышающих 10<sup>8</sup>, найдите все числа, соответствующие маске 2*1234?6, делящиеся на 37 без остатка.</p> <p>В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце &ndash; соответствующие им результаты деления этих чисел на 37.</p> <p>Количество строк в таблице для ответа избыточно.</p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4683" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>20123486 543878
+23123446 624958
+26123406 706038</pre></details></article>
+<article class="task" data-id="k3585" data-answer="123405788 7259164
+123435708 7260924
+123445738 7261514
+123455768 7262104
+123465798 7262694
+123495718 7264454" data-type="set" data-number="25" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">31</span><div class="task-q"><p>Назовём максой числа последовательность цифр, в которой также могут встречаться следующие символы:</p><p>- символ "?" означает ровно одну произвольную цифру.</p><p>- символ "*" означает любую последовательность цифр произвольной длины. Кроме того, "*" может задавать и пустую последовательность.</p><p><em>Например</em>, маске 123*4?5 соответствуют числа 123405 и 12300405.</p><p>Среди натуральных чисел, не превышающих 10<sup>9</sup>, найдите все числа, соответствующие маске 1234?57?8, делящиеся на число 17 без остатка.</p><p>В ответе запишите в первом столбце таблицы все найденные числа в порядке возрастания, а во втором столбце - соответствующие им результаты деления этих чисел на 17.</p><p>Количество строк в таблице для ответы избыточно.</p><div class="src">Апробация 27.04.2022 · <a href="https://kompege.ru/task?id=3585" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>123405788 7259164
+123435708 7260924
+123445738 7261514
+123455768 7262104
+123465798 7262694
+123495718 7264454</pre></details></article>
+<article class="task" data-id="k2943" data-answer="220004 110004
+220023 73344
+220024 110014
+220033 20014
+220043 1044" data-type="set" data-number="25" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">32</span><div class="task-q"><p>Пусть М — сумма минимального и максимального натуральных делителей целого числа, не считая единицы и самого числа. Если таких делителей у числа нет, то значение М считается равным нулю. Напишите программу, которая перебирает целые числа, большие 220 000, в порядке возрастания и ищет среди них такие, для которых значение М оканчивается на 4. Выведите первые пять найденных чисел и соответствующие им значения М.</p><p><br></p><p>Формат вывода: для каждого из пяти таких найденных чисел в отдельной строке сначала выводится само число, затем — значение М.</p><p><br></p><p>Строки выводятся в порядке возрастания найденных чисел.</p><p><br></p><p>Количество строк в таблице для ответа избыточно.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2943" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><textarea class="task-input" rows="5" placeholder="По одной паре в строке (порядок строк не важен)" autocomplete="off" spellcheck="false" aria-label="Ответ"></textarea><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебирайте только кратные делителю, проверяйте маску через fnmatch, делители — до sqrt(n).</p></details><details class="answer"><summary>Показать ответ</summary><pre>220004 110004
+220023 73344
+220024 110014
+220033 20014
+220043 1044</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

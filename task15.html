@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 15. Логика с параметром A — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Перебор A и поиск пары (x, y), делающей выражение ложным.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html" class='active'>№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 15. Логика с параметром A</h2>
+<p class="small">Перебор A и поиск пары (x, y), делающей выражение ложным.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p>Перебираем A, внутри — x и y. Как только нашли <code>f == False</code>, запоминаем A. Ответ — последнее (наибольшее) такое A.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 15. Логическое выражение с параметром A
+# Наибольшее A, при котором найдутся НЕОТРИЦАТЕЛЬНЫЕ x, y,
+# делающие выражение ложным
+best = None
+for a in range(1, 301):
+    ok = False
+    for x in range(0, 301):
+        for y in range(0, 301):
+            f = (3*x + y &gt; 48) or (x &gt; y) or (4*x + y &lt; a)
+            if not f:
+                ok = True
+    if ok:
+        best = a
+print(best)</code></pre></div>
+<a class="colab" data-colab="task15.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task15.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 33</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31361" data-answer="726" data-type="number" data-number="15" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуралиное число m». Для какого наибольшего натурального числа А логическое выражение<br />\( \text{ДЕЛ}(х, 33) \to (\neg \text{ДЕЛ}(х, А) \to \neg \text{ДЕЛ}(х, 242)) \)<br />истинно (т.е. принимает значение 1) при любом целом положительном значении переменной х?</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31361" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>726</pre></details></article>
+<article class="task" data-id="k31223" data-answer="14" data-type="number" data-number="15" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А логическое выражение<br />\( (x+y \leq 27) \lor (y \leq x-1) \lor (y \geq A) \)<br />истинно (т.е. принимает значение 1) при любых целых положительных х и у?</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31223" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>14</pre></details></article>
+<article class="task" data-id="k31153" data-answer="155" data-type="number" data-number="15" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>На числовой прямой даны два отрезка: В = [290; 750] и С = [135; 675]. Укажите наименьшую возможную длину такого отрезка А, что логическое выражение<br />\( (\neg (x \in B) \land (x \in C)) \to ((\neg (x \in A) \land (x \in C)) \to (x \in B)) \)<br />истинно (т.е. принимает значение 1) при любом значении переменной x.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31153" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>155</pre></details></article>
+<article class="task" data-id="k31164" data-answer="448" data-type="number" data-number="15" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>На числовой прямой даны три отрезка: B = [32; 425], C = [130; 480] и D = [290; 575]. Укажите наибольшую возможную длину такого отрезка А, для которого логическое выражение<br />\( ((x \in C) \to \neg (x \in D)) \land (x \in A) \land \neg (x \in B) \)<br />ложно (т.е. принимает значение 0) при любом значении переменной х.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31164" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>448</pre></details></article>
+<article class="task" data-id="k31122" data-answer="80" data-type="number" data-number="15" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m»; пусть на числовой прямой дан отрезок B = [70; 90]. Для какого наибольшего натурального числа А логическое выражение <br />\( ДЕЛ(х, А) \lor ((х \in В) \to \neg ДЕЛ(х, 16)) \) <br />истинно (т.е. принимает значение 1) при любом целом положительном значении переменной х?</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31122" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>80</pre></details></article>
+<article class="task" data-id="k29969" data-answer="26" data-type="number" data-number="15" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А выражение<br />\( (x &gt; A) \lor (y &gt; A) \lor (x + 2y &lt; 80) \)<br />истинно (т.е. принимает значение 1) при любых целых неотрицательных х и у?</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29969" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>26</pre></details></article>
+<article class="task" data-id="k27627" data-answer="300" data-type="number" data-number="15" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение натуральное число n делится без остатка на натуральное число m.<br />Для какого наибольшего натурального числа А формула <br />\( \text{ДЕЛ}(х, 25) \to (\neg \text{ДЕЛ}(х, А) \to \neg \text{ДЕЛ}(х, 60)) \) <br />тождественно истинна (т.е. принимает значение 1) при любом натуральном значении переменной х?</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27627" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>300</pre></details></article>
+<article class="task" data-id="k27770" data-answer="231" data-type="number" data-number="15" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение натуральное число n делится без остатка на натуральное число m.<br />Для какого наибольшего натурального числа А формула <br />\( \text{ДЕЛ}(х, 21) \to (\neg \text{ДЕЛ}(х, А) \to \neg \text{ДЕЛ}(х, 77)) \) <br />тождественно истинна (т.е. принимает значение 1) при любом натуральном значении переменной х?</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27770" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>231</pre></details></article>
+<article class="task" data-id="k23561" data-answer="640" data-type="number" data-number="15" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуралиное число m».<br />Для какого наибольшего натурального числа А выражение<br />\( \text{ДЕЛ}(х, 128) \to (\neg \text{ДЕЛ}(х, А) \to \neg \text{ДЕЛ}(х, 80)) \)<br />истинно (т.е. принимает значение 1) при любом натуральном значении переменной х?</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23561" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>640</pre></details></article>
+<article class="task" data-id="k23374" data-answer="64" data-type="number" data-number="15" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>Для какого наименьшего целого положительного числа А выражение<br />\( (x &lt; A) \land (y &lt; 3A) \lor (2x + y &gt; 128) \)<br />истинно (т.е. принимает значение 1) при любых целых положительных х и у?</p><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23374" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>64</pre></details></article>
+<article class="task" data-id="k23274" data-answer="36" data-type="number" data-number="15" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А логическое выражение</p> <p>\( (2x+y \neq 110) \lor (x&lt;y) \lor (A&lt;x) \)<br />истинно (т.е. принимает значение 1) при любых целых неотрицательных х и у?</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23274" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>36</pre></details></article>
+<article class="task" data-id="k23199" data-answer="120" data-type="number" data-number="15" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А логическое выражение<br />\( (x \cdot y&gt; A) \lor (x &gt; y) \lor (11 &gt; x) \)<br />тождественно истинно (т.е. принимает значение 1) при любых целых неотрицательных x и y?</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23199" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>120</pre></details></article>
+<article class="task" data-id="k20809" data-answer="66" data-type="number" data-number="15" data-wave="approve" data-year="2025"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m». Пусть на числовой прямой дан отрезок B = [60,80]. Для какого наибольшего натурального числа А логическое выражение<br />\( ДЕЛ(x, А) ∨ ((x ∈ B) → ¬ДЕЛ(x, 22)) \)<br />истинно (т.е. принимает значение 1) при любом целом положительном значении переменной х?</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20809" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>66</pre></details></article>
+<article class="task" data-id="k20905" data-answer="29" data-type="number" data-number="15" data-wave="approve" data-year="2025"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>На числовой прямой даны два отрезка: P = [17; 58] и Q = [29; 80]. Укажите наименьшую возможную длину такого отрезка A, что логическое выражение </p> <p>\( (x ∈ P) → (((x ∈ Q) ∧ ¬(x ∈ A)) → ¬(x ∈ P)) \)</p> <p> истинно (т.е. принимает значение 1) при любом значении переменной х.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20905" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>29</pre></details></article>
+<article class="task" data-id="k21414" data-answer="43" data-type="number" data-number="15" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>Для какого наименьшего целого неотрицательного числа А логическое выражение<br />\( (5 &lt; y) \lor (x &gt; 32) \lor (x + 2y &lt; A) \)<br />тождественно истинно (т.е. принимает значение 1) при любых целых неотрицательных x и y?</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21414" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>43</pre></details></article>
+<article class="task" data-id="k17678" data-answer="12" data-type="number" data-number="15" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А формула </p> <p>\( (x + y ≤ 24) ∨ (y ≤ x-2) ∨ (y ≥ A) \)</p> <p>тождественно истинно (т.е. принимает значение 1) при любых целых положительных x и y.</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17678" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>12</pre></details></article>
+<article class="task" data-id="k17634" data-answer="17" data-type="number" data-number="15" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа <em>А</em> формула </p> <p>(<em>x + y <strong>≤</strong></em> 30) ∨ (y <em><strong>≤</strong></em> x+2) ∨ (<em>y</em> ≥ <em>A</em>)</p> <p>тождественно истинно (т.е. принимает значение 1) при любых целых положительных <em>x </em>и <em>y.</em></p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17634" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>17</pre></details></article>
+<article class="task" data-id="k17556" data-answer="88" data-type="number" data-number="15" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">18</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m». Пусть на числовой прямой дан отрезок B = [70, 90]. Для какого наибольшего натурального числа А логическое выражение<br />ДЕЛ(x, А) ∨ ((x ∈ B) → ¬ДЕЛ(x, 22))<br />истинно (т.е. принимает значение 1) при любом целом положительном значении переменной х?</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17556" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>88</pre></details></article>
+<article class="task" data-id="k17528" data-answer="19" data-type="number" data-number="15" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">19</span><div class="task-q"><p>На числовой прямой даны два отрезка: \( P = [15; 40] \) и \( Q = [21; 63] \). Укажите наименьшую возможную длину такого отрезка A, для которого логическое выражение \((x \in P) \to (((x \in Q) \land \neg (x \in A)) \to \neg (x \in P))\) истинно (т.е. принимает значение 1) при любом значении переменной х.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17528" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>19</pre></details></article>
+<article class="task" data-id="k15329" data-answer="196" data-type="number" data-number="15" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m». </p> <p>Для какого наибольшего натурального числа А логическое выражение</p> <p style="text-align:left">\( ¬ДЕЛ(x, А) → (ДЕЛ(x, 28) → ¬ДЕЛ(x, 49)) \)</p> <p>истинно (т.е. принимает значение 1) при любом натуральном значении переменной х?</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15329" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>196</pre></details></article>
+<article class="task" data-id="k15330" data-answer="43" data-type="number" data-number="15" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>На числовой прямой даны два отрезка: \( B = [24; 90] \) и \( C = [47; 115] \). Укажите наименьшую возможную длину такого отрезка A, для которого логическое выражение \((x \in C) \to ((\neg (x \in A) \land (x \in B)) \to \neg (x \in C))\) истинно (т.е. принимает значение 1) при любом значении переменной х.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15330" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>43</pre></details></article>
+<article class="task" data-id="k9838" data-answer="89" data-type="number" data-number="15" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А выражение</p> <p>\((x + 2y &gt; A) \lor (y&lt;x) \lor (x&lt;30)\)</p> <p>тождественно истинно (т.е. принимает значение 1) при любых целых неотрицательных х и у?</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9838" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>89</pre></details></article>
+<article class="task" data-id="k9784" data-answer="82" data-type="number" data-number="15" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>Для какого наименьшего целого неотрицательного числа \(А\) выражение<br>\((x \cdot y &lt; A) \lor (x &lt; y) \lor (9 &lt; x)\)<br>тождественно истинно, т.е. принимает значение 1 при любых целых неотрицательных \(x\) и \(y\)?</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9784" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>82</pre></details></article>
+<article class="task" data-id="k9746" data-answer="17" data-type="number" data-number="15" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>Для какого наименьшего целого неотрицательного числа А выражение<br>(x &lt; A) &or; (y &lt; A) &or; (x + 2y &gt; 50)<br>тождественно истинно, т.е. принимает значение 1 при любых целых неотрицательных x и y?</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9746" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>17</pre></details></article>
+<article class="task" data-id="k8503" data-answer="16" data-type="number" data-number="15" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>Обозначим через m &amp; n поразрядную конъюнкцию неотрицательных целых чисел m и n. Так, например, 14 &amp; 5 = 1110<sub>2</sub>&amp; 0101<sub>2</sub> = 0100<sub>2</sub> = 4. Для какого наименьшего неотрицательного целого числа А формула </p> <p>\( ((x \&amp; 52 ≠ 0) \land (x \&amp; 36 = 0)) → ¬ (x \&amp; А = 0) \)</p> <p>тождественно истинна (т.е. принимает значение 1) при любом неотрицательном целом значении переменной х?</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8503" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>16</pre></details></article>
+<article class="task" data-id="k1198" data-answer="36" data-type="number" data-number="15" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">26</span><div class="task-q"><p>На числовой прямой даны два отрезка: В = [18; 52] и С = [16; 41]. Укажите наименьшую возможную длину такого отрезка А, что логическое выражение</p> <p>\( ((x ∈ B) → (x ∈ A)) ∧ (¬(x ∈ C) ∨ (x ∈ A)) \)</p> <p>истинно (т.е. принимает значение 1) при любом значении переменной х.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1198" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>36</pre></details></article>
+<article class="task" data-id="k1223" data-answer="28" data-type="number" data-number="15" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">27</span><div class="task-q"><p>На числовой прямой даны два отрезка: \( В = [25; 40]\) и \(С = [12; 33] \). Укажите наименьшую возможную длину такого отрезка А, что логическое выражение</p> <p>\( ((x ∈ B) → (x ∈ A)) ∧ (¬(x ∈ C) ∨ (x ∈ A)) \)</p> <p>истинно (т.е. принимает значение 1) при любом значении переменной х.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1223" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>28</pre></details></article>
+<article class="task" data-id="k6750" data-answer="19" data-type="number" data-number="15" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">28</span><div class="task-q"><p>Для какого наибольшего целого неотрицательного числа А выражение</p> <p>\( (x + y ≤ 32) ∨ (y ≤ x + 4) ∨ (y ≥ A) \)</p> <p>тождественно истинно (т.е. принимает значение 1) при любых целых положительных х и y?</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6750" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>19</pre></details></article>
+<article class="task" data-id="k7594" data-answer="36" data-type="number" data-number="15" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">29</span><div class="task-q"><p>Обозначим через m&amp;n поразрядную конъюнкцию неотрицательных целых чисел m и n. Так, например, 14&amp;5 = 1110<sub>2</sub>&amp;0101<sub>2</sub> = 0100<sub>2</sub> = 4. Для какого наименьшего неотрицательного целого числа А формула</p> <p>\( x\&amp;39 = 0 ∨ (x\&amp;11 = 0 → ¬(x\&amp;А = 0)) \)</p> <p>тождественно истинна (т.е. принимает значение 1 при любом неотрицательном целом значении переменной х)?</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7594" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>36</pre></details></article>
+<article class="task" data-id="k7617" data-answer="129" data-type="number" data-number="15" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">30</span><div class="task-q"><p>Для какого&nbsp;<strong>наименьшего</strong>&nbsp;неотрицательного целого числа&nbsp;<em>А</em>&nbsp;формула&nbsp;</p><p><br></p><p>(<em>x&nbsp;</em>≥&nbsp;9) ∨ (2<em>x</em>&nbsp;&lt; <em>y</em>)&nbsp;∨ (<em>xy</em>&nbsp;&lt; <em>A</em>)</p><p><br></p><p>тождественно истинна (т.е. принимает значение 1) при любых неотрицательных целых <em>x </em>и <em>y.</em></p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7617" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>129</pre></details></article>
+<article class="task" data-id="k3221" data-answer="55" data-type="number" data-number="15" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">31</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m».&nbsp;</p><p><br></p><p>Для какого наименьшего натурального числа А формула</p><p>(ДЕЛ(x,3) → ¬ДЕЛ(x,5))∨(x+A≥70)</p><p><br></p><p>истинно (т.е. принимает значение 1) при любом целом натуральном значении переменной х.</p><p><br></p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3221" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>55</pre></details></article>
+<article class="task" data-id="k4675" data-answer="92" data-type="number" data-number="15" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">32</span><div class="task-q"><p>Обозначим через ДЕЛ(n, m) утверждение «натуральное число n делится без остатка на натуральное число m». Для какого наименьшего натурального числа А формула</p> <p>\( (ДЕЛ(x, 6) → ¬ДЕЛ(x, 10)) \lor (x + A &gt; 121) \)</p> <p>тождественно истинна (т.е. принимает значение 1) при любом натуральном значении переменной х?</p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4675" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>92</pre></details></article>
+<article class="task" data-id="k2935" data-answer="26" data-type="number" data-number="15" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">33</span><div class="task-q"><p>Определите наибольшее целое значение A, при котором выражение</p><p><br></p><p><strong>(2у + 3х ≠ 135) ∨ (у &gt; А) ∨ (x &gt; A)</strong></p><p><br></p><p>истинно для любых целых положительных значений х и у.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2935" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Перебор A и x по отрезкам. Проверьте границы и выберите наибольшую/наименьшую длину.</p></details><details class="answer"><summary>Показать ответ</summary><pre>26</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

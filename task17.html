@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 17. Тройки чисел в файле — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Два прохода по файлу: сначала опорное число, затем тройки подряд.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html" class='active'>№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 17. Тройки чисел в файле</h2>
+<p class="small">Два прохода по файлу: сначала опорное число, затем тройки подряд.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p>1) Считываем файл в список. 2) Ищем максимальное число, удовлетворяющее условию (например, пятизначное, оканчивающееся на 3). 3) Перебираем <code>a[i:i+3]</code> и считаем подходящие тройки.</p>
+<p>Положите файл <code>17.txt</code> рядом со скриптом (в Colab — загрузите через левое меню «Файлы»). Файл к каждой задаче — в разделе практики ниже.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 17. Тройки подряд в файле
+with open(&#x27;17.txt&#x27;) as f:
+    a = [int(s) for s in f]
+
+# максимум среди пятизначных чисел, оканчивающихся на 3
+# abs() учитывает отрицательные числа: abs(-107) % 10 == 7
+maxn = max((abs(x) for x in a if 9999 &lt; abs(x) &lt; 100000 and abs(x) % 10 == 3),
+           default=0)
+
+ans = []
+for i in range(len(a) - 2):
+    t = a[i:i + 3]
+    if any(abs(x) % 10 == 3 for x in t) and sum(t) &lt;= maxn:
+        ans.append(sum(t))
+
+print(len(ans), max(ans) if ans else 0)</code></pre></div>
+<a class="colab" data-colab="task17.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task17.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 28</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31363" data-answer="2508 104796" data-type="text" data-number="17" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p class="file-line"><a class="download" href="files/31363-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы по модулю не превышают 100 000 включительно. Определите количество троек элементов последовательности, в которых ровно два элемента из трёх оканчиваются на 3 и являются четырёхзначными числами, а сумма всех элементов тройки больше максимального элемента последовательности, оканчивающегося на 3 и являющегося четырёхзначным числом. В ответе запишите количество найденных троек, затем максимальную из сумм элементов таких троек. B данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31363" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2508 104796</pre></details></article>
+<article class="task" data-id="k31225" data-answer="9 6917" data-type="text" data-number="17" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p class="file-line"><a class="download" href="files/31225-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы по модулю не превышают 100 000 включительно. Определите количество троек элементов последовательности, в которых ровно два элемента из трёх оканчиваются 9 и являются четырёхзначными числами, а сумма всех элементов тройки меньше максимального элемента последовательности, оканчивающегося на 9 и являющегося четырёхзначным числом. В ответе запишите количество найденных троек, затем максимальную из сумм элементов таких троек. В данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31225" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>9 6917</pre></details></article>
+<article class="task" data-id="k31155" data-answer="4963 93" data-type="text" data-number="17" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p class="file-line"><a class="download" href="files/31155-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число отрицательно, а сумма чисел пары меньше количества чисел в последовательности, кратных 100. В ответе запишите количество найденных пар, затем максимальную<br />из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31155" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4963 93</pre></details></article>
+<article class="task" data-id="k31124" data-answer="33 164160" data-type="text" data-number="17" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p class="file-line"><a class="download" href="files/31124-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых элементы не равны, а абсолютное значение их разности делится на минимальный положительный элемент последовательности, кратный 33. Гарантируется, что такой элемент последовательности есть. ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар.<br />В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31124" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>33 164160</pre></details></article>
+<article class="task" data-id="k29971" data-answer="68 306" data-type="text" data-number="17" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p class="file-line"><a class="download" href="files/29971-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество троек элементов последовательности, в которых ровно два двузначных числа, а квадрат суммы элементов тройки меньше максимального элемента последовательности, оканчивающегося на 33. В ответе запишите количество найденных троек чисел, затем максимальную из сумм элементов таких троек. данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29971" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>68 306</pre></details></article>
+<article class="task" data-id="k27629" data-answer="1218 98843364" data-type="text" data-number="17" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p class="file-line"><a class="download" href="files/27629-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы один из элементов является четырёхзначным числом, а квадрат суммы элементов пары меньше квадрата максимального из четырёхзначных элементов последовательности, оканчивающихся на 43. В ответе запишите количество найденных пар чисел, затем максимальный из квадратов сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27629" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1218 98843364</pre></details></article>
+<article class="task" data-id="k28762" data-answer="113 168437" data-type="text" data-number="17" data-wave="early" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p class="file-line"><a class="download" href="files/28762-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел. Её элементы могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар элементов последовательности, в которых хотя бы одно число кратно минимальному элементу последовательности, кратному 23. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Досрочная волна 2026 · <a href="https://kompege.ru/task?id=28762" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>113 168437</pre></details></article>
+<article class="task" data-id="k23563" data-answer="87 184328" data-type="text" data-number="17" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">8</span><div class="task-q"><p class="file-line"><a class="download" href="files/23563-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых элементы не равны, а абсолютное значение их разности делится на минимальный положительный элемент последовательности, кратный 35. Гарантируется, что такой элемент последовательности есть. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар.<br />В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23563" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>87 184328</pre></details></article>
+<article class="task" data-id="k23376" data-answer="350 107294" data-type="text" data-number="17" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p class="file-line"><a class="download" href="files/23376-17.txt" download="17.txt">Скачать 17.txt</a></p><div> <div>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых только один из элементов является пятизначным числом, a квадрат суммы элементов пары превышает квадрат максимального пятизначного элемента последовательности, оканчивающегося на 37. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар.</div> <div>В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</div> </div><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23376" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>350 107294</pre></details></article>
+<article class="task" data-id="k23276" data-answer="6315 84523" data-type="text" data-number="17" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p class="file-line"><a class="download" href="files/23276-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество троек элементов последовательности, в которых не более двух из трёх элементов являются четырёхзначными числами, а сумма элементов тройки не больше максимального элемента последовательности, оканчивающегося на 25. В ответе запишите количество найденных троек чисел, затем максимальную из сумм элементов таких троек.<br />В данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23276" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>6315 84523</pre></details></article>
+<article class="task" data-id="k23201" data-answer="9 107" data-type="text" data-number="17" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p class="file-line"><a class="download" href="files/23201-17.txt" download="17.txt">Скачать 17.txt</a></p><p>B файле содержится последовательность натуральных чисел. Её элементы могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар последовательности, в которых только один из элементов является трёхзначным числом, a сумма элементов пары кратна минимальному трёхзначному элементу последовательности, оканчивающемуся на 7. В ответе запишите количество найденных пар, затем минимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23201" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>9 107</pre></details></article>
+<article class="task" data-id="k21416" data-answer="10007 7953" data-type="text" data-number="17" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p class="file-line"><a class="download" href="files/21416-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел.<br />Её элементы могут принимать целые значения от –100 000 до 100 000 включительно. Определите количество троек элементов последовательности, в которых произведение максимального и минимального элементов тройки больше суммы всех отрицательных элементов последовательности. В ответе запишите количество найденных троек, затем абсолютное значение максимальной из сумм элементов таких троек. В данной задаче под тройкой подразумевается три идущих подряд элемента последовательности</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21416" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>10007 7953</pre></details></article>
+<article class="task" data-id="k17680" data-answer="10 92404" data-type="text" data-number="17" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">13</span><div class="task-q"><p class="file-line"><a class="download" href="files/17680-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от –100 000 до 100 000 включительно. Определите количество пар последовательности, в которых элементы не равны, а абсолютное значение их разности делится на минимальный положительный элемент последовательности, кратный 41. Гарантируется, что такой элемент в последовательности есть. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17680" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>10 92404</pre></details></article>
+<article class="task" data-id="k17636" data-answer="147 944" data-type="text" data-number="17" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">14</span><div class="task-q"><p class="file-line"><a class="download" href="files/17636-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы по модулю не превышают 100000 включительно. Определите количество троек элементов последовательности, в которых хотя бы один элемент оканчивается на 3 и является трёхзначным числом, а сумма всех элементов меньше максимального элемента последовательности, оканчивающегося на 3 и являющегося трёхзначным числом. В ответе запишите количество найденных троек, затем максимальную из сумм элементов таких троек.<br />В данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17636" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>147 944</pre></details></article>
+<article class="task" data-id="k17558" data-answer="4969 299" data-type="text" data-number="17" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">15</span><div class="task-q"><p class="file-line"><a class="download" href="files/17558-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Её элементы могут принимать целые значения от –100 000 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число отрицательно, а сумма чисел пары меньше количества чисел последовательности, кратных 32. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17558" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4969 299</pre></details></article>
+<article class="task" data-id="k17530" data-answer="201 2942" data-type="text" data-number="17" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p class="file-line"><a class="download" href="files/17530-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел. Элементы последовательности могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар последовательности, в которых остаток от деления на 55 хотя бы одного из элементов равен минимальному элементу последовательности. В ответе запишите количество найденных пар, затем минимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17530" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>201 2942</pre></details></article>
+<article class="task" data-id="k15333" data-answer="54 174513" data-type="text" data-number="17" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p class="file-line"><a class="download" href="files/15333-17.txt" download="17.txt">Скачать 17.txt</a></p><p style="text-align:justify">В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число больше максимального элемента последовательности, кратного 19. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15333" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>54 174513</pre></details></article>
+<article class="task" data-id="k9840" data-answer="1591 9233" data-type="text" data-number="17" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">18</span><div class="task-q"><p class="file-line"><a class="download" href="files/9840-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы&nbsp;последовательности могут принимать целые значения&nbsp;от -100 000 до 100 000 включительно. Определите количество пар&nbsp;последовательности, в которых только один из элементов является&nbsp;четырёхзначным числом, а квадрат суммы элементов пары&nbsp;не больше квадрата максимального элемента последовательности,&nbsp;являющегося четырёхзначным числом и оканчивающегося на 39.&nbsp;В ответе запишите количество найденных пар чисел, затем&nbsp;максимальную из сумм элементов таких пар. В данной задаче под&nbsp;парой подразумевается два идущих подряд элемента&nbsp;последовательности.</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9840" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1591 9233</pre></details></article>
+<article class="task" data-id="k9786" data-answer="6315 84523" data-type="text" data-number="17" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">19</span><div class="task-q"><p class="file-line"><a class="download" href="files/9786-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы&nbsp;последовательности могут принимать целые &mdash; значения<br>от -100 000 до 100 000 включительно. Определите количество троек элементов последовательности, в которых не более двух из трёх<br>элементов являются четырёхзначными числами, а сумма элементов&nbsp;тройки не больше максимального элемента последовательности,&nbsp;оканчивающегося на 25. В ответе запишите количество найденных&nbsp;троек чисел, затем максимальную из сумм элементов таких троек.<br>В данной задаче под тройкой подразумевается три идущих подряд&nbsp;элемента последовательности.</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9786" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>6315 84523</pre></details></article>
+<article class="task" data-id="k9748" data-answer="299 196183" data-type="text" data-number="17" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">20</span><div class="task-q"><p class="file-line"><a class="download" href="files/9748-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел.&nbsp;Элементы последовательности могут принимать целые значения&nbsp;от 1 до 100 000 включительно. Определите количество троек&nbsp;последовательности, в которых только одно из чисел является&nbsp;четырёхзначным, а сумма элементов тройки не меньше&nbsp;максимального элемента последовательности, оканчивающегося на&nbsp;15. В ответе запишите количество найденных троек,&nbsp;затем максимальную из сумм элементов таких троек. В данной&nbsp;задаче под тройкой подразумевается три идущих подряд элемента&nbsp;последовательности.</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9748" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>299 196183</pre></details></article>
+<article class="task" data-id="k8504" data-answer="13 9500" data-type="text" data-number="17" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">21</span><div class="task-q"><p class="file-line"><a class="download" href="files/8504-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел. Элементы последовательности могут принимать целые значения от 1 до 100 000&nbsp;включительно. Определите количество пар последовательности, в которых хотя&nbsp;бы один из элементов является трёхзначным числом, а сумма элементов пары&nbsp;кратна минимальному трёхзначному элементу последовательности,&nbsp;оканчивающемуся на 5. В ответе запишите количество найденных пар,&nbsp;затем максимальную из сумм элементов таких пар. В данной задаче под парой&nbsp;подразумевается два идущих подряд элемента последовательности.</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8504" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>13 9500</pre></details></article>
+<article class="task" data-id="k6752" data-answer="5128 3322" data-type="text" data-number="17" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p class="file-line"><a class="download" href="files/6752-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые значения от —100 000 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число отрицательно, а сумма чисел пары меньше количества чисел в последовательности, делящихся на 3. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6752" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5128 3322</pre></details></article>
+<article class="task" data-id="k7596" data-answer="2 33120" data-type="text" data-number="17" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">23</span><div class="task-q"><p class="file-line"><a class="download" href="files/7596-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар последовательности, в которых только одно число трехзначное, и сумма элементов пары кратна минимальному трехзначному значению последовательности, оканчивающемуся на 5. В ответе запишите два числа: сначала количество найденных пар, затем <strong>минимальную</strong> из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7596" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2 33120</pre></details></article>
+<article class="task" data-id="k7619" data-answer="1 2970" data-type="text" data-number="17" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">24</span><div class="task-q"><p class="file-line"><a class="download" href="files/7619-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел. Элементы последовательности могут принимать целые значения от 1 до 10&nbsp;000 включительно. Определите количество пар последовательности, в которых только одно число является двухзначным, а сумма элементов пары кратна максимальному двухзначному элементу последовательности. В ответе запишите количество найденных пар, затем&nbsp;максимальную&nbsp;из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7619" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1 2970</pre></details></article>
+<article class="task" data-id="k3223" data-answer="24 17613" data-type="text" data-number="17" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">25</span><div class="task-q"><p class="file-line"><a class="download" href="files/3223-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые — значения от 1 до 10 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число кратно минимальному числу в последовательности, кратному 17. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Досрочный вариант 2022 · <a href="https://kompege.ru/task?id=3223" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>24 17613</pre></details></article>
+<article class="task" data-id="k4677" data-answer="4963 93" data-type="text" data-number="17" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">26</span><div class="task-q"><p class="file-line"><a class="download" href="files/4677-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые значения от -100 000 до 100 000 включительно. Определите количество пар последовательности, в которых хотя бы один элемент отрицательный и сумма элементов меньше количества чисел в последовательности, кратных 100. Гарантируется, что такой элемент в последовательности есть. В ответе запишите количество найденных пар, затем абсолютное значение максимальной из сумм элементов таких пар. В данной задаче под парой подразумевается два подряд идущих элемента последовательности. </p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4677" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4963 93</pre></details></article>
+<article class="task" data-id="k3579" data-answer="17 172728" data-type="text" data-number="17" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">27</span><div class="task-q"><p class="file-line"><a class="download" href="files/3579-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность натуральных чисел. Элементы последовательности могут принимать целые значения от 1 до 100 000 включительно. Определите количество пар последовательности, в которых оба числа делятся на минимальный элемент последовательности, кратный 6. Гарантируется, что такой элемент в последовательности есть. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар.</p><p>В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><p><br></p><div class="src">Апробация 27.04.2022 · <a href="https://kompege.ru/task?id=3579" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>17 172728</pre></details></article>
+<article class="task" data-id="k2937" data-answer="731 990" data-type="text" data-number="17" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">28</span><div class="task-q"><p class="file-line"><a class="download" href="files/2937-17.txt" download="17.txt">Скачать 17.txt</a></p><p>В файле содержится последовательность целых чисел. Элементы последовательности могут принимать целые — значения от —10 000 до 10 000 включительно. Определите количество пар последовательности, в которых хотя бы одно число делится на 11, а сумма элементов пары не более максимального элемента последовательности, кратного 11. В ответе запишите количество найденных пар, затем максимальную из сумм элементов таких пар. В данной задаче под парой подразумевается два идущих подряд элемента последовательности.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2937" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="text" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Скачайте файл и положите рядом со скриптом под именем 17.txt. Сначала опорное значение, затем проход по парам/тройкам.</p></details><details class="answer"><summary>Показать ответ</summary><pre>731 990</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>

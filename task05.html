@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 5. Системы счисления — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Перевод в другую систему, приписывание «10», обратный перевод.">
+<script>
+try {
+  var th = localStorage.getItem('ege2026-theme-v1');
+  if (!th && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) th = 'dark';
+  if (th === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html" class='active'>№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Задание 5. Системы счисления</h2>
+<p class="small">Перевод в другую систему, приписывание «10», обратный перевод.</p>
+<p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
+<h2>Идея</h2>
+<p>Переводим <code>n</code> в нужную систему (двоичную — <code>bin(n)[2:]</code>, троичную — своим циклом), приписываем <code>10</code> слева или справа, затем читаем получившуюся запись как число и сравниваем с границей.</p>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 5. Системы счисления
+# Вариант А: число переводим в двоичную запись
+for n in range(1, 101):
+    x = bin(n)[2:]
+    x = x + &#x27;10&#x27; if n % 3 == 0 else &#x27;10&#x27; + x
+    r = int(x, 2)
+    if r &gt; 100:
+        print(n)
+
+# Вариант Б: число переводим в троичную запись
+def tr(n):
+    s = &#x27;&#x27;
+    while n &gt; 0:
+        s = str(n % 3) + s
+        n //= 3
+    return s
+
+for n in range(1, 101):
+    x = tr(n)
+    x = x + &#x27;10&#x27; if n % 3 == 0 else &#x27;10&#x27; + x
+    r = int(x, 3)
+    if r &gt; 100:
+        print(n)</code></pre></div>
+<a class="colab" data-colab="task05.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task05.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="filters"><input class="tool-input" type="search" data-filter-search placeholder="Поиск по условию…" aria-label="Поиск по задачам"><label><input type="checkbox" data-filter-unsolved> только нерешённые</label><button class="check" type="button" data-trainer-start>Тренировка</button><button class="reset" type="button" data-filter-reset>Сбросить фильтры</button></div>
+<p class="small filter-count" data-filter-count></p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 31</span></div>
+<section class="trainer" id="trainer" hidden><div class="trainer-head"><b>Режим тренировки</b><span class="tr-timer" data-tr-timer>00:00</span><span class="tr-count" data-tr-count></span><button class="reset" type="button" data-tr-finish>Завершить</button></div><div id="trainer-body"></div><div class="trainer-foot"><button class="check" type="button" data-tr-next>Следующая →</button> <span class="small" data-tr-note></span></div></section>
+<div class="practice">
+<article class="task" data-id="k31351" data-answer="8" data-type="number" data-number="5" data-wave="retake" data-year="2026"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если сумма цифр в двоичной записи числа чётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 10;<br />б) если сумма цифр в двоичной записи числа нечётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 11.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом является число 1000<sub>2</sub> = 8<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> это число 1101<sub>2</sub> = 13<sub>10</sub><br />Укажите минимальное число N, после обработки которого с помощью этого алгоритма получается число R, не меньшее 16. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Пересдача 08.07.26 · <a href="https://kompege.ru/task?id=31351" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8</pre></details></article>
+<article class="task" data-id="k31213" data-answer="82" data-type="number" data-number="5" data-wave="reserve" data-year="2026"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число чётное, то к двоичной записи числа слева дописывается 10;<br />б) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 10100<sub>2</sub> = 20<sub>10</sub>, а для исходного числа 5<sub>10</sub> = 101<sub>2</sub> это число 110101<sub>2</sub> = 53<sub>10</sub><br />Укажите минимальное число R, которое может быть результатом работы данного алгоритма, при условии, что N не меньше 17. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Резерв 22.06.26 · <a href="https://kompege.ru/task?id=31213" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>82</pre></details></article>
+<article class="task" data-id="k31143" data-answer="17" data-type="number" data-number="5" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если число чётное, то к двоичной записи числа слева дописывается 10;<br />б) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 4<sub>10</sub> = 100, результатом является число 20<sub>10</sub> = 10100<sub>2</sub>, а для исходного числа 5<sub>10</sub> = 101<sub>2</sub> это число 110101<sub>2</sub> = 53<sub>10</sub>.<br />Укажите минимальное число N, после обработки которого с помощью этого алгоритма получается число R, не меньшее 190. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31143" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>17</pre></details></article>
+<article class="task" data-id="k31112" data-answer="108" data-type="number" data-number="5" data-wave="main" data-year="2026"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N чётное, то к этой записи справа и слева дописываются по две единицы;<br />б) если число N нечётное, то в конец двоичной записи (справа) дописываются два нуля, а в начало (слева) дописывается единица.<br />Полученная таким образом запись (в ней на три или четыре разряда больше, чем в записи исходного числа N) является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 13<sub>10</sub> = 1101<sub>2</sub> результатов является число 1110100<sub>2</sub> = 116<sub>10</sub>, а для исходного числа 6<sub>10</sub> = 110<sub>2</sub> это число 1111011<sub>2</sub> = 123<sub>10</sub><br />Укажите наибольшее число R, не превышающее 113, которое может быть результатом работы данного алгоритма.<br />В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31112" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>108</pre></details></article>
+<article class="task" data-id="k29956" data-answer="8" data-type="number" data-number="5" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится троичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N делится на 3, то слева к нему приписывается «1», а справа «02»;<br />б) если число N на 3 не делится, то остаток от деления на 3 умножается на 5, переводится в троичную запись и дописывается в конец числа.<br />Полученная таким образом запись является троичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 11<sub>10</sub> = 102<sub>3</sub> результатом является число 102101<sub>3</sub> = 307<sub>10</sub>, а для исходного числа 12<sub>10</sub> = 110<sub>3</sub> это число 111002<sub>3</sub> = 353<sub>10</sub><br />Укажите минимальное число N, после обработки которого с помощью этого алгоритма получается число R, не меньшее 177.</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29956" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8</pre></details></article>
+<article class="task" data-id="k27617" data-answer="31" data-type="number" data-number="5" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N делится на 3, то к этой записи дописываются три последние двоичные цифры;<br />б) если число N на 3 не делится, то остаток от деления умножается на 3, переводится в двоичную запись и дописывается в конец числа.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом является число 110110<sub>2</sub> = 54<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> это число 10011<sub>2</sub> = 19<sub>10</sub><br />Укажите максимальное число N, после обработки которого с помощью этого алгоритма получается число R, ближайшее к 130.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27617" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>31</pre></details></article>
+<article class="task" data-id="k27760" data-answer="84" data-type="number" data-number="5" data-wave="approve" data-year="2026"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число чётное, то к двоичной записи числа слева дописывается 10;<br />б) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br /><em>Например,</em> для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 10100<sub>2</sub> = 20<sub>10</sub>, для исходного числа 5<sub>10</sub> = 101<sub>2</sub> это число 110101<sub>2</sub> = 53<sub>10</sub><br />Укажите минимальное число R, которое может быть результатом работы данного алгоритма, при условии, что N больше, чем 18. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27760" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>84</pre></details></article>
+<article class="task" data-id="k23551" data-answer="6" data-type="number" data-number="5" data-wave="retake" data-year="2025"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число чётное, то к двоичной записи числа слева дописывается 10;<br />б) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 20<sub>10</sub> = 10100<sub>2</sub>, а для исходного числа 5<sub>10</sub> = 101<sub>2</sub> это число 53<sub>10</sub> = 110101<sub>2</sub>.<br />Укажите максимальное число N, после обработки которого с помощью этого алгоритма получается число R, меньшее, чем 30. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Пересдача 03.07.25 · <a href="https://kompege.ru/task?id=23551" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>6</pre></details></article>
+<article class="task" data-id="k23364" data-answer="10" data-type="number" data-number="5" data-wave="reserve" data-year="2025"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится троичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N делится на 3, то слева к нему приписывается «1», а справа «02»;<br />б) если число N на 3 не делится, то остаток от деления на 3 умножается на 4, переводится в троичную запись и дописывается в конец числа.<br />Полученная таким образом запись является троичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br /><em>Например</em>, для исходного числа 11<sub>10</sub> = 102<sub>3</sub> результатом является число 10222<sub>3</sub> = 107<sub>10</sub>, а для исходного числа 12<sub>10</sub> = 110<sub>3</sub> это число 111002<sub>3</sub> = 353<sub>10</sub><br />Укажите максимальное число N, после обработки которого с помощью этого алгоритма получается число R, меньшее 100.</p><div class="src">Резервный день 19.06.25 · <a href="https://kompege.ru/task?id=23364" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>10</pre></details></article>
+<article class="task" data-id="k23264" data-answer="162" data-type="number" data-number="5" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится троичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N делится на 3, то к этой записи дописываются две последние троичные цифры;<br />б) если число N на 3 не делится, то остаток от деления умножается на 5, переводится в троичную запись и дописывается в конец числа.<br />Полученная таким образом запись является троичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br /><em>Например</em>, для исходного числа 11<sub>10</sub> = 102<sub>3</sub> результатом является число 102101<sub>3</sub> = 307<sub>10</sub>, а для исходного числа 12<sub>10</sub> = 110<sub>3</sub> это число 11010<sub>3</sub> = 111<sub>10</sub>.</p> <p>Укажите минимальное число R, большее 150, которое может быть получено с помощью описанного алгоритма. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23264" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>162</pre></details></article>
+<article class="task" data-id="k23189" data-answer="31" data-type="number" data-number="5" data-wave="main" data-year="2025"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />a) если число N делится на 3, то к этой записи дописываются три последние двоичные цифры;<br />б) если число N на 3 не делится, то остаток от деления умножается на 3, переводится в двоичную запись и дописывается в конец числа.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br /><em>Например</em>, для исходного числа 12<sub>10</sub> = 1100<sub>2</sub> результатом является число 1100100<sub>2</sub> = 100<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> это число 10011<sub>2</sub> = 19<sub>10</sub>.<br />Укажите максимальное число N, после обработки которого с помощью этого алгоритма получается число R, меньшее 130.</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23189" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>31</pre></details></article>
+<article class="task" data-id="k20896" data-answer="8" data-type="number" data-number="5" data-wave="approve" data-year="2025"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p> <p>1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если сумма цифр в двоичной записи числа чётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 10;<br />б) если сумма цифр в двоичной записи числа нечётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 11.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.</p> <p>Например, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом является число 1000<sub>2</sub> = 8<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> это число 1101<sub>2</sub> = 13<sub>10</sub>.</p> <p>Укажите минимальное число N, после обработки которого с помощью этого алгоритма получается число R, большее 19. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20896" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8</pre></details></article>
+<article class="task" data-id="k21404" data-answer="176" data-type="number" data-number="5" data-wave="early" data-year="2025"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если сумма цифр в двоичной записи числа чётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 10;<br />б) если сумма цифр в двоичной записи числа нечётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 11.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />Например, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом является число 1000<sub>2</sub> = 8<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 1101<sub>2</sub> = 13<sub>10</sub>.<br />Укажите минимальное число N, после обработки которого с помощью этого алгоритма получается число R, большее 480. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21404" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>176</pre></details></article>
+<article class="task" data-id="k17668" data-answer="42" data-type="number" data-number="5" data-wave="retake" data-year="2024"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если сумма цифр в двоичной записи чётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 10;<br />б) если сумма цифр в двоичной записи нечётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 11.<br />Полученная таким образом запись (в ней на два разряда больше, чем в записи исходного числа N) является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом явзляется число 8<sub>10</sub>=1000<sub>2</sub>, а для исходного числа 4<sub>10</sub>=100<sub>2</sub> это число 13<sub>10</sub>=1101<sub>2</sub>.<br />Укажите минимальное число R, которое может быть результатом работы данного алгоритма, при условии, что N больше 27.<br />В ответе запишите это число в десятичной системе счисления.</p><div class="src">Пересдача 04.07.24 · <a href="https://kompege.ru/task?id=17668" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>42</pre></details></article>
+<article class="task" data-id="k17624" data-answer="78" data-type="number" data-number="5" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. К этой записи дописываются справа ещё два разряда по следующему правилу:<br />а) складываются все цифры двоичной записи числа N, и остаток от деления суммы на 2 дописывается в конец числа (справа). Например, запись 11100 преобразуется в запись 111001;<br />б) над этой записью производятся те же действия — справа дописывается остаток от деления суммы её цифр на 2.<br />Полученная таким образом запись (в ней на два разряда больше, чем в записи исходного числа N) является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Укажите минимальное число R, которое превышает число 75 и может являться результатом работы данного алгоритма.<br />В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17624" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>78</pre></details></article>
+<article class="task" data-id="k17546" data-answer="109" data-type="number" data-number="5" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">16</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если число чётное, то к двоичной записи слева дописывается 10;<br />б) если число нечётное, то к двоичной записи слева дописывается 1 и справа дописывается 01.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 4 = 100<sub>2</sub> результатом является число 10100<sub>2</sub> = 20, а для исходного числа 5 = 101<sub>2</sub> это число 110101<sub>2</sub> = 53.<br />Укажите максимальное число R, которое может быть результатом данного алгоритма, при условии, что N не больше 12.<br />В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17546" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>109</pre></details></article>
+<article class="task" data-id="k17518" data-answer="19" data-type="number" data-number="5" data-wave="main" data-year="2024"><div class="task-head"><span class="badge">17</span><div class="task-q"><p class="western" align="justify">На вход алгоритма подаётся натуральное число <em>N</em>. Алгоритм строит по нему новое число <em>R</em><em> </em>следующим образом.</p> <p class="western" align="justify">1. Строится двоичная запись числа <em>N</em>.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если сумма цифр двоичной записи числа чётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 10;<br />б) если сумма цифр двоичной записи числа нечётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 11;<br />Полученная таким образом запись является двоичной записью искомого числа <em>R</em>.<br />3. Результат переводится в десятичную систему и выводится на экран.</p> <p class="western" align="justify"><em>Например</em>, для исходного числа 6 = 110<sub>2</sub> результатом является число 1000<sub>2</sub> = 8, а для исходного числа 4 = 100<sub>2</sub> это число 1101<sub>2</sub> = 13</p> <p class="western" align="justify">Укажите <strong>минимальное</strong> число N, после обработки которого с помощью этого алгоритма получается число R, большее 50.<br />В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17518" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>19</pre></details></article>
+<article class="task" data-id="k15317" data-answer="33" data-type="number" data-number="5" data-wave="early" data-year="2024"><div class="task-head"><span class="badge">18</span><div class="task-q"><p><a href="https://vk.com/inf.kege">(М. Ишимов)</a> На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится двоичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если число N чётно, то справа приписывается «01»;<br />б) если число N нечётно, то к этой записи слева и справа приписывается единица.<br />Полученная таким образом запись является двоичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 12 = 1100<sub>2 </sub>результатом является число 110001<sub>2</sub> = 49, а для исходного числа 5 = 101<sub>2</sub> результатом является число 11011<sub>2</sub> = 27.<br />Укажите <strong>минимальное</strong> число N, после обработки которого с помощью этого алгоритма получается число R, большее 156. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15317" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>33</pre></details></article>
+<article class="task" data-id="k9828" data-answer="20" data-type="number" data-number="5" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">19</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br />1. Строится троичная запись числа N.<br />2. Далее эта запись обрабатывается по следующему правилу:<br />а) если число N делится на 3, то слева к троичной записи приписывается «1», а справа «02»;<br />6) если число N на 3 не делится, то остаток от деления на 3 умножается на 4, переводится в троичную запись и дописывается в конец троичной записи.<br />Полученная таким образом запись является троичной записью искомого числа R.<br />3. Результат переводится в десятичную систему и выводится на экран.<br />Например, для исходного числа 11 = 102<sub>3</sub> результатом является число 10 222<sub>3</sub>= 107, а для исходного числа 12 = 110<sub>3</sub> это число 111 002<sub>3 </sub>= 353.<br />Укажите максимальное число N, после обработки которого с помощью этого алгоритма получается число R, меньшее 199.</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9828" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>20</pre></details></article>
+<article class="task" data-id="k9774" data-answer="141" data-type="number" data-number="5" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br>1. Строится троичная запись числа N.<br>2. Далее эта запись обрабатывается по следующему правилу:<br>а) если число N делится на 3, то к этой записи дописываются две последние троичные цифры;<br>б) если число N на 3 не делится, то остаток от деления умножается на 5, переводится в троичную запись&nbsp;и дописывается в конец числа.<br>Полученная таким образом запись является троичной записью искомого числа R.<br>3. Результат переводится в десятичную систему и выводится на экран.</p> <p>Например, для исходного числа 11 = 102<sub>3</sub>&nbsp;результатом является число 102101<sub>3</sub>&nbsp;= 307, а для исходного числа 12 = 110<sub>3</sub>&nbsp;это&nbsp;число 11010<sub>3</sub> = 111.<br>Укажите минимальное число R, большее 133, которое может быть получено с помощью описанного алгоритма. В ответе&nbsp;запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9774" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>141</pre></details></article>
+<article class="task" data-id="k9736" data-answer="166" data-type="number" data-number="5" data-wave="main" data-year="2023"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.<br>1. Строится двоичная запись числа N.<br>2. Далее эта запись обрабатывается по следующему правилу:<br>а) если число N делится на 3, то в этой записи дописываются справа три последние двоичные цифры;<br>б) если число N на 3 не делится, то остаток от деления умножается на 3, переводится в двоичную запись и&nbsp;дописывается в конец числа.<br>Полученная таким образом запись является двоичной записью искомого числа R.<br>3. Результат переводится в десятичную систему и выводится на экран.<br>Например, для исходного числа 12 = 1100<sub>2</sub> результатом является число 1100100<sub>2</sub> = 100, а для исходного числа 4 = 100<sub>2 </sub>результатом является число 10011<sub>2</sub> = 19.<br>Укажите максимальное число R, не превышающее 170, которое может быть получено с помощью описанного алгоритма.<br>В ответе запишите это число в десятичной системе счисления.</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9736" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>166</pre></details></article>
+<article class="task" data-id="k8493" data-answer="16" data-type="number" data-number="5" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему&nbsp;новое число R следующим образом.<br>1. Строится двоичная запись числа N.<br>2. Далее эта запись обрабатывается по следующему правилу:<br>а) если число N делится на 3, то к этой записи дописываются три последние&nbsp;двоичные цифры;<br>б) если число N на 3 не делится, то остаток от деления умножается на 3,&nbsp;переводится в двоичную запись и дописывается в конец числа.<br>Полученная таким образом запись является двоичной записью искомого&nbsp;числа R.<br>3. Результат переводится в десятичную систему и выводится на экран.<br>Например, для исходного числа 12 = 1100<sub>2</sub> результатом является число&nbsp;1100100<sub>2</sub> = 100, а для исходного числа 4 = 100<sub>2</sub> результатом является число&nbsp;10011<sub>2</sub> = 19.<br>Укажите <strong>максимальное </strong>число N, после обработки которого с помощью этого алгоритма получается число R, меньшее чем 76.</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8493" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>16</pre></details></article>
+<article class="task" data-id="k1188" data-answer="138" data-type="number" data-number="5" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p><p>1. Строится двоичная запись числа N.</p><p>2. К этой записи дописываются ещё два разряда по следующему правилу:</p><p>а) если N чётное, то к нему справа приписываются две последние цифры его двоичной записи;</p><p>б) если N нечётное, то к нему справа и слева приписывается цифра 1.</p><p>Полученная таким образом запись (в ней на два разряда больше, чем в записи исходного числа N) является двоичной записью искомого числа R.</p><p><em>Например, двоичная запись нечётного числа 11001</em><sub><em>2</em></sub><em> будет преобразована в 1110011</em><sub><em>2</em></sub><em>.</em></p><p>Укажите такое наименьшее число R, превышающее 130, которое может являться результатом работы данного алгоритма.</p><p>В ответе это число запишите в десятичной системе счисления.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1188" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>138</pre></details></article>
+<article class="task" data-id="k1213" data-answer="19" data-type="number" data-number="5" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p><p>1. Строится двоичная запись числа N.</p><p>2. К этой записи дописываются ещё два разряда по следующему правилу:</p><p>а) если N чётное, то к нему справа приписываются две последние цифры его двоичной записи;</p><p>б) если N нечётное, то к нему справа и слева приписывается цифра 1.</p><p>Полученная таким образом запись (в ней на два разряда больше, чем в записи исходного числа N) является двоичной записью искомого числа R.</p><p><em>Например, двоичная запись нечётного числа 11001</em><sub><em>2</em></sub><em>&nbsp;будет преобразована в 1110011</em><sub><em>2</em></sub><em>.</em></p><p>Укажите такое наименьшее число N, для которого результат работы данного алгоритма больше 100.</p><p>В ответе это число запишите в десятичной системе счисления.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1213" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>19</pre></details></article>
+<article class="task" data-id="k6740" data-answer="61" data-type="number" data-number="5" data-wave="approve" data-year="2023"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p><p>1. Строится двоичная запись числа N.</p><p>2. Далее эта запись обрабатывается по следующему правилу:</p><p>а) если число чётное, то к двоичной записи числа слева дописывается 10;</p><p>6) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01.</p><p><br></p><p>Полученная таким образом запись является двоичной записью искомого числа R.</p><p>Например, для исходного числа 4<sub>10</sub> = 100<sub>2</sub>, результатом является число 20<sub>10</sub> = 10100<sub>2</sub>, а для исходного числа 5<sub>10</sub> = 101<sub>2</sub> результатом является число 53<sub>10</sub> = 110101<sub>2</sub></p><p>Укажите максимальное число R, которое может быть результатом работы данного алгоритма, при условии, что N не больше 8. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6740" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>61</pre></details></article>
+<article class="task" data-id="k7584" data-answer="22" data-type="number" data-number="5" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">26</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом. </p><p>1. Строится двоичная запись числа N. </p><p>2. Далее эта запись обрабатывается по следующему правилу: </p><p>а) если число кратно 3, тогда в конец дописывается три младших разряда полученной двоичной записи, </p><p>б) если число не кратно 3, тогда в конец дописывается двоичная последовательность, являющаяся результатом умножения 3 на остаток от деления числа N на 3. </p><p>Полученная таким образом запись является двоичной записью искомого числа R. </p><p>Например, для исходного числа 5<sub>10</sub> = 101<sub>2</sub> результатом является число 101110<sub>2</sub> = 46<sub>10</sub>, а для исходного числа 9<sub>10</sub> = 1001<sub>2</sub> результатом является число 1001001<sub>2</sub> = 73<sub>10</sub>. Укажите наибольшее число N, после обработки которого с помощью этого алгоритма получается число R, меньшее 100. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7584" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>22</pre></details></article>
+<article class="task" data-id="k7607" data-answer="11" data-type="number" data-number="5" data-wave="early" data-year="2023"><div class="task-head"><span class="badge">27</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N&gt;3. Алгоритм строит по нему новое число <em>R</em> следующим образом.</p> <p>1. Строится двоичная запись числа <em>N</em>.</p> <p>2. Далее эта запись обрабатывается по следующему правилу:</p> <p>а) если число <em>N</em> делится на 3, то к двоичной записи справа дописываются последние три цифры;</p> <p>б) если число <em>N</em> не делится на 3, то остаток от деления числа <em>N</em> на 3 умножается на три, а затем полученный результат в двоичном виде приписывается справа к двоичной записи.</p> <p>Полученная таким образом запись является двоичной записью искомого числа <em>R</em>.</p> <p><em>Например, </em>для исходного числа 12<sub>10</sub> = 1100<sub>2</sub> результатом является число 1100100<sub>2</sub> = 100<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 10011<sub>2 </sub>= 19<sub>10</sub>.</p> <p>Укажите <strong>минимальное</strong> число <em>N</em>, после обработки которого с помощью этого алгоритма получается число <em>R</em>, большее 76. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7607" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>11</pre></details></article>
+<article class="task" data-id="k3211" data-answer="65" data-type="number" data-number="5" data-wave="early" data-year="2022"><div class="task-head"><span class="badge">28</span><div class="task-q"><p>Автомат обрабатывает натуральное число <em>N</em> по следующему алгоритму: </p><p>1.&nbsp;&nbsp;Строится двоичная запись числа <em>N</em>. </p><p>2.&nbsp;К полученной записи дописываются разряды. Если число четное справа дописывается 10, если число нечетное – слева дописывается 1 и справа 01.</p><p>3.&nbsp;&nbsp;Результат переводится в десятичную систему и выводится на экран. </p><p>&nbsp;</p><p><em>Пример</em>. Дано число <em>N</em> = 13. Алгоритм работает следующим образом: </p><p>1.&nbsp;&nbsp;Двоичная запись числа <em>N</em>: 1101. </p><p>2.&nbsp;&nbsp;Число нечетное, следовательно слева дописываем 1, справа 01 – 1+1101+01 = 1110101. </p><p>3.&nbsp;&nbsp;На экран выводится число 117. </p><p><br></p><p>В результате работы автомата на экране появилось число, большее 516. Для какого наименьшего значения <em>N</em> данная ситуация возможна?</p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3211" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>65</pre></details></article>
+<article class="task" data-id="k4665" data-answer="30" data-type="number" data-number="5" data-wave="reserve" data-year="2022"><div class="task-head"><span class="badge">29</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом. </p><p>1. Строится двоичная запись числа N. </p><p>2. Далее эта запись обрабатывается по следующему правилу: </p><p>а) если сумма цифр в двоичной записи числа чётная, то к этой записи справа дописывается 1, а затем два левых разряда заменяются на 10; </p><p>б) если сумма цифр в двоичной записи числа нечётная, то к этой записи справа дописывается 0, а затем два левых разряда заменяются на 11. </p><p>Полученная таким образом запись является двоичной записью искомого числа R. </p><p><em>Например</em>, для исходного числа 6<sub>10</sub> = 110<sub>2</sub> результатом является число 1001<sub>2</sub>&nbsp;= 9<sub>10</sub>, а для исходного числа 4<sub>10</sub> = 100<sub>2</sub> результатом является число 1100<sub>2</sub> = 12<sub>10</sub>. </p><p><br></p><p>Укажите <em>максимальное</em> число <em>R</em>, которое может быть получено при обработке числа <em>N</em>, <strong>меньшего</strong> 16. В ответе запишите это число в десятичной системе счисления.</p><div class="src">Резервный день 2022 · <a href="https://kompege.ru/task?id=4665" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>30</pre></details></article>
+<article class="task" data-id="k3566" data-answer="3" data-type="number" data-number="5" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">30</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p> <p>1. Строится двоичная запись числа N.</p> <p>2. Далее эта запись обрабатывается по следующему правилу:</p> <p>а) если число чётное, то к двоичной записи числа слева дописывается 10</p> <p>б) если число нечётное, то к двоичной записи числа слева дописывается 1 и справа дописывается 01.</p> <p>Полученная таким образом запись является двоичной записью искомого числа R.</p> <p>Например, для исходного числа 4<sub>10</sub> = 100<sub>2 </sub>результатом будет являться число 20<sub>10</sub>=10100<sub>2</sub></p> <p>Укажите МИНИМАЛЬНОЕ число N, после обработки которого с помощью этого алгоритма получается число R, не меньшее, чем 19. В ответе запишите это число в десятичной системе счисления</p><div class="src">Апробация 27.04.2022 · <a href="https://kompege.ru/task?id=3566" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>3</pre></details></article>
+<article class="task" data-id="k2925" data-answer="23" data-type="number" data-number="5" data-wave="approve" data-year="2022"><div class="task-head"><span class="badge">31</span><div class="task-q"><p>На вход алгоритма подаётся натуральное число N. Алгоритм строит по нему новое число R следующим образом.</p><p>1. Строится двоичная запись числа N.</p><p>2. К этой записи дописываются справа ещё несколько разрядов по следующему правилу:</p><p>а) Если N чётное, то к нему справа приписывается в двоичном виде сумма цифр его двоичной записи;</p><p>6) Если N нечётное, то к нему справа приписываются два нуля, а слева единица.</p><p>Полученная таким образом запись (в ней как минимум на один разряд больше, чем в записи исходного числа N) является двоичной записью искомого числа R.</p><p>Например, запись числа 1101 будет преобразована в 1110100.</p><p>Укажите такое наименьшее число N, для которого результат работы данного алгоритма больше числа 215. В ответе это.</p><p>число запишите в десятичной системе счисления.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2925" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Смоделируйте алгоритм перебором N. Следите за основанием системы и за тем, куда приписывается фрагмент.</p></details><details class="answer"><summary>Показать ответ</summary><pre>23</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+
+/* ---------------- прогресс и тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+const THEME_KEY = 'ege2026-theme-v1';
+const TOTAL_TASKS = 398;
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+    if (task.closest('#trainer') && trainer) {
+      trainer.solved++;
+      const idx = trainer.i;
+      setTimeout(() => { if (trainer && trainer.i === idx) nextTraining(); }, 900);
+    }
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.practice .task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.practice .task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+  document.querySelectorAll('[data-progress-simple]').forEach(p => {
+    const done = solved.size;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (TOTAL_TASKS ? Math.round(done * 100 / TOTAL_TASKS) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + TOTAL_TASKS;
+  });
+  renderStats();
+}
+/* ---------- фильтры и поиск ---------- */
+function taskSearchText(t){
+  if (!t.dataset.search) {
+    const q = t.querySelector('.task-q');
+    const src = t.querySelector('.src');
+    t.dataset.search = ((q ? q.innerText : '') + ' ' + (src ? src.innerText : ''))
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+  return t.dataset.search;
+}
+function applyFilters(){
+  const search = document.querySelector('[data-filter-search]');
+  const num = document.querySelector('[data-filter-number]');
+  const wave = document.querySelector('[data-filter-wave]');
+  const year = document.querySelector('[data-filter-year]');
+  const unsolved = document.querySelector('[data-filter-unsolved]');
+  const q = (search ? search.value : '').trim().toLowerCase().replace(/ё/g, 'е');
+  const solved = getSolved();
+  const tasks = [...document.querySelectorAll('.practice .task')];
+  let shown = 0;
+  tasks.forEach(t => {
+    let ok = !q || taskSearchText(t).includes(q);
+    if (ok && num && num.value) ok = t.dataset.number === num.value;
+    if (ok && wave && wave.value) ok = t.dataset.wave === wave.value;
+    if (ok && year && year.value) ok = t.dataset.year === year.value;
+    if (ok && unsolved && unsolved.checked) ok = !solved.has(t.dataset.id);
+    t.classList.toggle('is-hidden', !ok);
+    if (ok) shown++;
+  });
+  document.querySelectorAll('[data-filter-count]').forEach(el => {
+    el.textContent = 'Показано ' + shown + ' из ' + tasks.length;
+  });
+}
+function resetFilters(){
+  document.querySelectorAll('[data-filter-search]').forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-number],[data-filter-wave],[data-filter-year]')
+    .forEach(e => e.value = '');
+  document.querySelectorAll('[data-filter-unsolved]').forEach(e => e.checked = false);
+  applyFilters();
+}
+
+/* ---------- статистика по заданиям ---------- */
+function renderStats(){
+  const box = document.getElementById('stats');
+  if (!box) return;
+  const solved = getSolved();
+  const map = {};
+  document.querySelectorAll('.practice .task').forEach(t => {
+    const n = t.dataset.number || '?';
+    const o = map[n] || (map[n] = {total: 0, done: 0});
+    o.total++;
+    if (solved.has(t.dataset.id)) o.done++;
+  });
+  const nums = Object.keys(map).sort((a, b) => a - b);
+  box.innerHTML = '<h3>Прогресс по заданиям</h3><div class="stats-grid">' +
+    nums.map(n => {
+      const o = map[n];
+      const pct = o.total ? Math.round(o.done * 100 / o.total) : 0;
+      return '<a class="stat" href="#practice" data-stat-number="' + n + '">' +
+        '<span class="stat-n">№ ' + n + '</span>' +
+        '<span class="stat-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="stat-t">' + o.done + '/' + o.total + '</span></a>';
+    }).join('') + '</div>';
+}
+
+/* ---------- экспорт и импорт прогресса ---------- */
+function exportProgress(){
+  const data = {app: 'ege2026', version: 1,
+                exported: new Date().toISOString(), solved: [...getSolved()]};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ege2026-progress.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importProgress(file){
+  if (!file) return;
+  const status = document.querySelector('[data-import-status]');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const ids = Array.isArray(obj) ? obj : obj.solved;
+      if (!Array.isArray(ids)) throw new Error('bad progress file');
+      const s = getSolved();
+      let added = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && !s.has(id)) { s.add(id); added++; }
+      });
+      setSolved(s);
+      applyFilters();
+      refreshProgress();
+      if (status) status.textContent = 'Импортировано: ' + added + ' новых решённых';
+    } catch (err) {
+      if (status) status.textContent = 'Не удалось прочитать файл прогресса';
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- режим тренировки ---------- */
+let trainer = null;
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' +
+         String(s % 60).padStart(2, '0');
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTraining(){
+  if (trainer) clearInterval(trainer.timer);
+  const pool = [...document.querySelectorAll('.practice .task')]
+    .filter(t => !t.classList.contains('is-hidden'));
+  if (!pool.length) { alert('Под текущий фильтр не подходит ни одна задача'); return; }
+  const solved = getSolved();
+  const unsolved = pool.filter(t => !solved.has(t.dataset.id));
+  const base = (unsolved.length ? unsolved : pool).slice();
+  const countSel = document.querySelector('[data-trainer-count]');
+  let n = countSel ? countSel.value : '10';
+  n = n === 'all' ? base.length : Math.min(parseInt(n, 10) || 10, base.length);
+  const picked = shuffle(base).slice(0, n);
+  trainer = {items: picked.map(t => t.dataset.id), i: 0, solved: 0,
+             start: Date.now(), timer: setInterval(tickTraining, 1000)};
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = false;
+  showTrainingCard();
+  if (panel) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function showTrainingCard(){
+  if (!trainer) return;
+  const body = document.getElementById('trainer-body');
+  const id = trainer.items[trainer.i];
+  const original = document.querySelector('.practice .task[data-id="' + id + '"]');
+  if (!body || !original) { finishTraining(); return; }
+  const clone = original.cloneNode(true);
+  clone.classList.remove('solved', 'tried', 'is-hidden');
+  const input = clone.querySelector('.task-input');
+  if (input) { input.value = ''; input.removeAttribute('readonly'); }
+  const verdict = clone.querySelector('.verdict');
+  if (verdict) { verdict.textContent = ''; verdict.className = 'verdict'; }
+  body.innerHTML = '';
+  body.appendChild(clone);
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = 'Задача ' + (trainer.i + 1) + ' из ' + trainer.items.length;
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = 'Введите ответ или нажмите «Следующая».';
+  const first = clone.querySelector('.task-input');
+  if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
+}
+function tickTraining(){
+  const el = document.querySelector('[data-tr-timer]');
+  if (el && trainer) el.textContent = fmtTime(Date.now() - trainer.start);
+}
+function nextTraining(){
+  if (!trainer) return;
+  trainer.i++;
+  if (trainer.i >= trainer.items.length) finishTraining();
+  else showTrainingCard();
+}
+function finishTraining(){
+  if (!trainer) return;
+  clearInterval(trainer.timer);
+  const elapsed = Date.now() - trainer.start;
+  const body = document.getElementById('trainer-body');
+  if (body) {
+    body.innerHTML = '<div class="trainer-summary"><h3>Тренировка завершена</h3>' +
+      '<p>Верно решено: <b>' + trainer.solved + '</b> из ' + trainer.items.length +
+      ' · время ' + fmtTime(elapsed) + '</p>' +
+      '<button class="check" type="button" data-trainer-start>Ещё раз</button> ' +
+      '<button class="reset" type="button" data-tr-close>Закрыть</button></div>';
+  }
+  const count = document.querySelector('[data-tr-count]');
+  if (count) count.textContent = '';
+  const note = document.querySelector('[data-tr-note]');
+  if (note) note.textContent = '';
+  trainer = null;
+  refreshProgress();
+}
+function closeTraining(){
+  if (trainer) finishTraining();
+  const panel = document.getElementById('trainer');
+  if (panel) panel.hidden = true;
+}
+
+/* ---------- тёмная тема ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+  }
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!saved && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
+/* ---------- обработчики ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn && btn.closest('.task')) { checkTask(btn); return; }
+  if (e.target.closest('[data-trainer-start]')) { startTraining(); return; }
+  if (e.target.closest('[data-tr-next]')) { nextTraining(); return; }
+  if (e.target.closest('[data-tr-finish]')) { finishTraining(); return; }
+  if (e.target.closest('[data-tr-close]')) { closeTraining(); return; }
+  if (e.target.closest('[data-export]')) { exportProgress(); return; }
+  if (e.target.closest('[data-filter-reset]')) { resetFilters(); return; }
+  if (e.target.closest('#theme-toggle')) {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+    applyTheme(next); return;
+  }
+  const stat = e.target.closest('[data-stat-number]');
+  if (stat) {
+    const sel = document.querySelector('[data-filter-number]');
+    if (sel) { sel.value = stat.dataset.statNumber; applyFilters(); }
+    e.preventDefault();
+    const p = document.getElementById('practice');
+    if (p) p.scrollIntoView({behavior: 'smooth'});
+    return;
+  }
+  if (e.target.closest('[data-reset]')) {
+    try { localStorage.removeItem(SOLVED_KEY); } catch (err) {}
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    applyFilters();
+    refreshProgress();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-filter-search]')) applyFilters();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-filter-number],[data-filter-wave],[data-filter-year],[data-filter-unsolved]')) {
+    applyFilters();
+  }
+  if (e.target.matches('[data-import-file]')) importProgress(e.target.files[0]);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+applyFilters();
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
+</script>
+</body>
+</html>
