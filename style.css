@@ -23,6 +23,10 @@ box-shadow:var(--shadow)}.tile h3{margin:0 0 6px;font-size:17px}.tile p{margin:0
 .codebox{position:relative;background:var(--code);border-radius:10px;margin:12px 0;overflow:hidden}
 .codebox pre{margin:0;padding:18px;overflow-x:auto;color:#e8f4f6;font-size:13.5px;line-height:1.55}
 .codebox code{font-family:Consolas,"Courier New",monospace;white-space:pre}
+.codebox pre[class*="language-"]{background:transparent;margin:0;padding:18px;color:#e8f4f6;
+font-size:13.5px;line-height:1.55}
+.codebox code[class*="language-"]{color:#e8f4f6;background:none;padding:0;text-shadow:none;
+font-family:Consolas,"Courier New",monospace;font-size:inherit;line-height:inherit;white-space:pre}
 .copy,.colab{position:absolute;top:9px;right:9px;background:#23424f;color:#dff6f6;border:1px solid #3c6675;
 border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
 .colab{position:static;display:inline-block;background:#1a7f5a;border-color:#239a70;margin:0 8px 10px 0;
@@ -153,7 +157,9 @@ html[data-theme=dark] .tr-timer{background:#12222a}
 @media print{nav.main,.progress,button,.copy,.colab,.download,footer,.task details,.badge,
 .filters,.stats,.trainer,.theme-toggle,.import-status{display:none}
  .task{break-inside:avoid;box-shadow:none}.codebox{background:#fff;border:1px solid #ccc}
- .codebox pre{color:#000}}
+ .codebox pre{color:#000}.codebox pre[class*="language-"]{color:#000}
+ .codebox code[class*="language-"]{color:#000}
+ .codebox .token{color:#000!important;text-shadow:none!important}}
 @media (max-width:640px){
  header.top{padding:20px 14px 18px}header.top h1{font-size:22px}header.top p{font-size:13.5px}
  main{padding:20px 12px 50px}

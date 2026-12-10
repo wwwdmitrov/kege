@@ -17,41 +17,56 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html" class='active'>№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html" class='active'>№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 5. Системы счисления</h2>
 <p class="small">Перевод в другую систему, приписывание «10», обратный перевод.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
 <h2>Идея</h2>
-<p>Переводим <code>n</code> в нужную систему (двоичную — <code>bin(n)[2:]</code>, троичную — своим циклом), приписываем <code>10</code> слева или справа, затем читаем получившуюся запись как число и сравниваем с границей.</p>
+<p>Переводим <code>n</code> в нужную систему (двоичную — <code>f'{n:b}'</code> или <code>bin(n)[2:]</code>, троичную — своим циклом), приписываем <code>10</code> слева или справа, затем читаем получившуюся запись как число и сравниваем с границей.</p>
+<p>Форматная строка удобнее: <code>f'{n:b}'</code> сразу даёт двоичную запись без префикса <code>0b</code>. Для восьмеричной используйте <code>f'{n:o}'</code>, для шестнадцатеричной — <code>f'{n:x}'</code>. Готовых форматов для троичной и других оснований нет — там нужен свой цикл.</p>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 5. Системы счисления
-# Вариант А: число переводим в двоичную запись
-for n in range(1, 101):
-    x = bin(n)[2:]
-    x = x + &#x27;10&#x27; if n % 3 == 0 else &#x27;10&#x27; + x
-    r = int(x, 2)
-    if r &gt; 100:
-        print(n)
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 5. Системы счисления
+# Меняем запись числа по правилу задачи и переводим её обратно в десятичную.
 
-# Вариант Б: число переводим в троичную запись
+# --- Вариант А: двоичная система ---
+for n in range(1, 101):          # перебираем исходные числа
+    x = f&#x27;{n:b}&#x27;                 # двоичная запись форматной строкой: 5 -&gt; &#x27;101&#x27;
+    # x = bin(n)[2:]             # то же самое: bin(n) даёт &#x27;0b101&#x27;, срез [2:] убирает &#x27;0b&#x27;
+    x = x + &#x27;10&#x27; if n % 3 == 0 else &#x27;10&#x27; + x   # делится на 3 — справа, иначе слева
+    r = int(x, 2)                # читаем получившуюся запись как двоичное число
+    if r &gt; 100:                  # условие задачи
+        print(n)                 # печатаем исходное n
+
+# Проверка: форматная строка и bin() дают одно и то же
+print(f&#x27;{13:b}&#x27;, bin(13)[2:])    # 1101 1101
+
+# В f-строке есть готовые форматы только для 2, 8 и 16:
+#   f&#x27;{n:b}&#x27; — двоичная, f&#x27;{n:o}&#x27; — восьмеричная, f&#x27;{n:x}&#x27; — шестнадцатеричная.
+# Для троичной и других оснований формата нет — пишем свой цикл (вариант Б).
+
+# --- Вариант Б: троичная система ---
 def tr(n):
+    &quot;&quot;&quot;Перевод n в троичную запись (встроенной функции нет).&quot;&quot;&quot;
     s = &#x27;&#x27;
     while n &gt; 0:
-        s = str(n % 3) + s
-        n //= 3
+        s = str(n % 3) + s       # остаток от деления — очередная цифра слева
+        n //= 3                  # убираем последнюю цифру
     return s
 
 for n in range(1, 101):
-    x = tr(n)
+    x = tr(n)                    # троичная запись числа n
     x = x + &#x27;10&#x27; if n % 3 == 0 else &#x27;10&#x27; + x
-    r = int(x, 3)
+    r = int(x, 3)                # перевод обратно: int(строка, основание)
     if r &gt; 100:
         print(n)</code></pre></div>
 <a class="colab" data-colab="task05.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task05.py" download>Скачать .py</a>

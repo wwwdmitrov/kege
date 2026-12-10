@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Учебная часть. Python для ЕГЭ: шпаргалка — ЕГЭ-2026, информатика</title>
+<title>Теория. Python для ЕГЭ: шпаргалка — ЕГЭ-2026, информатика</title>
 <meta name="description" content="Короткие приёмы, которые закрывают большинство заданий, решаемых кодом.">
 <script>
 try {
@@ -17,21 +17,24 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html" class='active'>Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
-<main><h2 style="margin-top:0">Учебная часть. Python для ЕГЭ: шпаргалка</h2>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html" class='active'>Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<main><h2 style="margin-top:0">Теория. Python для ЕГЭ: шпаргалка</h2>
 <p class="small">Короткие приёмы, которые закрывают большинство заданий, решаемых кодом.</p>
 <h2>С чего начать</h2>
 <p>Каждая страница задания устроена одинаково: <b>идея</b> → <b>готовый шаблон</b> → <b>практика</b> с автопроверкой. Сначала прочитайте идею и запустите шаблон на небольших числах, затем решайте задачи. Если не получается — откройте подсказку, а потом решение.</p>
 <p>Порядок изучения удобно выбрать от простого к сложному: № 2 и 8 (перебор) → № 5 и 14 (системы счисления) → № 16 и 23 (рекурсия) → № 17 (файлы) → № 13 (ipaddress) → № 15 (логика с параметром) → № 19–21 (игры) → № 25 (делители и маски).</p>
 <h2>Минимум Python</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># циклы и диапазоны
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># циклы и диапазоны
 for i in range(1, 11):          # 1, 2, ..., 10
     print(i)
 
@@ -50,7 +53,7 @@ print(int(&#x27;1101&#x27;, 2), int(&#x27;210&#x27;, 3))    # 13 21
 a = [int(x) for x in &#x27;3 1 4 1 5&#x27;.split()]
 print(sum(a), max(a), sorted(a))</code></pre></div>
 <h2>Перебор без вложенных циклов</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>from itertools import product
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python">from itertools import product
 
 alf = &#x27;РАЗГ&#x27;
 cnt = 0
@@ -61,7 +64,7 @@ for a, b, c in product(alf, repeat=3):
 print(cnt)</code></pre></div>
 <p>Для номеров слов и чисел важен <b>порядок перебора</b>: он должен совпадать с алфавитным (или числовым) порядком из условия. Счётчик увеличивайте до проверки условия, если нужен номер слова.</p>
 <h2>Функции, рекурсия и кэш</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>from functools import lru_cache
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python">from functools import lru_cache
 from sys import setrecursionlimit
 setrecursionlimit(10000)
 
@@ -74,7 +77,7 @@ def f(n):
 print(f(30))</code></pre></div>
 <p>В задании 16 глубокая рекурсия часто заменяется списком: <code>a = [0] * 3000</code>, затем цикл <code>for n in range(...)</code>. Это быстрее и не упирается в предел глубины.</p>
 <h2>Файлы (задание 17)</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code>with open(&#x27;17.txt&#x27;) as f:
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python">with open(&#x27;17.txt&#x27;) as f:
     a = [int(x) for x in f]
 
 print(len(a), min(a), max(a))

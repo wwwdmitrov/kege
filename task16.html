@@ -17,40 +17,47 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html" class='active'>№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html" class='active'>№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 16. Рекурсивная функция</h2>
 <p class="small">Глубина рекурсии, кэширование и способ через список.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
 <h2>Идея</h2>
-<p>Самый надёжный способ — <b>динамика через список</b>: <code>a[n] = (n+3)*a[n-2]</code>. Если всё же рекурсия: <code>setrecursionlimit</code> и <code>@lru_cache(None)</code> прямо перед функцией.</p>
+<p>Самый надёжный способ — <b>динамика через список</b>: <code>a[n] = (n+3)*a[n-2]</code>. Если всё же рекурсия: <code>setrecursionlimit</code> и свой кэш-словарь <code>memo</code>. На Python 3.12+ <code>@lru_cache</code> на такой глубокой рекурсии может выдать <code>RecursionError</code> из-за лимита C-стека.</p>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 16. Рекурсия
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 16. Рекурсивная функция
 # Способ 1 (рекомендую): список, без рекурсии
-a = [0] * 2029
-a[1] = a[2] = a[3] = 1
-for n in range(4, 2029):
-    a[n] = (n + 3) * a[n - 2]
-print(a[2028] // a[2024])
+a = [0] * 2029               # a[n] — значение функции; хватит индексов до 2028
+a[1] = a[2] = a[3] = 1       # базовые случаи из условия
+for n in range(4, 2029):     # считаем по возрастанию n
+    a[n] = (n + 3) * a[n - 2]   # рекуррентная формула
+print(a[2028] // a[2024])    # целочисленное деление — как в условии
 
-# Способ 2: рекурсия с кэшем
-from functools import lru_cache
+# Способ 2: рекурсия с кэшем в словаре
+# @lru_cache здесь лучше не использовать: в Python 3.12+ его C-обёртка
+# на каждом вызове добавляет кадр и на глубине ~1000 падает с RecursionError
+# даже после setrecursionlimit. Словарь memo надёжнее.
 from sys import setrecursionlimit
-setrecursionlimit(3000)
+setrecursionlimit(3000)      # глубины 2028/2 = 1014 вызовов хватает с запасом
 
-@lru_cache(None)          # прямо перед функцией!
+memo = {1: 1, 2: 1, 3: 1}    # базовые случаи уже известны
+
 def f(n):
-    if n &lt;= 3:
-        return 1
-    return (n + 3) * f(n - 2)
+    if n in memo:            # значение уже считали — берём готовое
+        return memo[n]
+    memo[n] = (n + 3) * f(n - 2)   # шаг рекурсии + запоминание результата
+    return memo[n]
 
-print(f(2028) // f(2024))</code></pre></div>
+print(f(2028) // f(2024))    # ответ — частное двух значений</code></pre></div>
 <a class="colab" data-colab="task16.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task16.py" download>Скачать .py</a>
 <h2 id="practice">Практика — решите сами</h2>
 <p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>

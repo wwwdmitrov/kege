@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Задание 13. IP-адреса и маски — ЕГЭ-2026, информатика</title>
-<meta name="description" content="Библиотека ipaddress: сеть, хосты, двоичная запись адреса.">
+<meta name="description" content="Библиотека ipaddress: сеть, хосты, адреса устройств, двоичная запись.">
 <script>
 try {
   var th = localStorage.getItem('ege2026-theme-v1');
@@ -17,42 +17,62 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html" class='active'>№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html" class='active'>№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 13. IP-адреса и маски</h2>
-<p class="small">Библиотека ipaddress: сеть, хосты, двоичная запись адреса.</p>
+<p class="small">Библиотека ipaddress: сеть, хосты, адреса устройств, двоичная запись.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
 <h2>Идея</h2>
-<p><code>ip_network('адрес/маска', 0)</code> — строгая проверка (второй аргумент 0 запрещает «подрезать» адрес). Перебор адресов сети — просто <code>for ip in net</code>. Двоичная запись: <code>f'{ip:b}'</code>.</p>
+<p><code>ip_network('адрес/маска', 0)</code> — строгая проверка (второй аргумент 0 запрещает «подрезать» адрес). Перебор адресов — <code>for ip in net</code>, только адресов устройств — <code>for ip in net.hosts()</code>. Двоичная запись: <code>f'{ip:b}'</code>.</p>
+<p>В сети первый адрес — <b>адрес сети</b>, последний — <b>широковещательный</b>. Оба зарезервированы и <b>не могут быть выданы физическому устройству</b> (компьютеру, принтеру, роутеру). Поэтому адресов для устройств на 2 меньше общего числа: <code>net.num_addresses - 2</code>, а готовый перебор — <code>net.hosts()</code>. Для масок /31 и /32 есть особые правила.</p>
 <div class="warn">В <code>f'{ip:b}'</code> входят все 32 бита, включая ведущие нули — это важно при подсчёте единиц.</div>
+<div class="warn"><code>for ip in net</code> перебирает <b>все</b> адреса, включая адрес сети и широковещательный. Если в задаче нужны адреса устройств — используйте <code>for ip in net.hosts()</code>.</div>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 13. IP-адреса и маски
-from ipaddress import *
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 13. IP-адреса и маски
+from ipaddress import *      # берём ip_network и другие функции модуля
 
 # А) Найти сеть по адресу и маске
 net = ip_network(&#x27;224.37.249.32/255.255.224.0&#x27;, 0)
-print(net)
+# второй аргумент 0 — строгий режим: адрес проверяется, а не «подрезается»
+print(net)                   # адрес сети и маска, например 224.37.224.0/19
 
 # Б) Посчитать адреса сети, у которых число единиц в двоичной записи
 #    не кратно 5
 cnt = 0
 net = ip_network(&#x27;172.16.168.0/255.255.255.248&#x27;, 0)
-for ip in net:
-    b = f&#x27;{ip:b}&#x27;
-    if b.count(&#x27;1&#x27;) % 5 != 0:
+for ip in net:               # перебираем ВСЕ адреса этой сети
+    b = f&#x27;{ip:b}&#x27;            # двоичная запись: 32 бита, включая ведущие нули
+    if b.count(&#x27;1&#x27;) % 5 != 0:    # число единиц не кратно 5
         cnt += 1
 print(cnt)
 
 # В) Перебрать все префиксы и посмотреть маску
-for m in range(33):
-    net = ip_network(f&#x27;224.128.112.142/{m}&#x27;, 0)
-    print(net, net.netmask)</code></pre></div>
+for m in range(33):          # длина маски от 0 до 32
+    net = ip_network(f&#x27;224.128.112.142/{m}&#x27;, 0)   # сеть с маской /m
+    print(net, net.netmask)  # адрес сети и маска в десятичном виде
+
+# ===== Г) Какие адреса можно выдать устройствам =====
+# Первый адрес сети — адрес самой сети, последний — широковещательный.
+# Оба зарезервированы и НЕ выдаются физическим устройствам
+# (компьютерам, принтерам, роутерам и т.п.).
+net = ip_network(&#x27;192.168.1.0/24&#x27;, 0)
+print(net.network_address)      # 192.168.1.0   — адрес сети
+print(net.broadcast_address)    # 192.168.1.255 — широковещательный адрес
+print(net.num_addresses - 2)    # 254 — столько адресов остаётся устройствам
+print(len(list(net.hosts())))   # 254 — hosts() уже без сети и broadcast
+
+# Если нужны адреса УСТРОЙСТВ, перебирайте net.hosts(), а не for ip in net:
+# в net входят и адрес сети, и широковещательный адрес.
+# Для масок /31 и /32 действуют особые правила (там hosts() ведёт себя иначе).</code></pre></div>
 <a class="colab" data-colab="task13.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task13.py" download>Скачать .py</a>
 <h2 id="practice">Практика — решите сами</h2>
 <p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>

@@ -1,16 +1,17 @@
 # Задание 17. Тройки подряд в файле
-with open('17.txt') as f:
-    a = [int(s) for s in f]
+with open('17.txt') as f:        # файл скачайте и положите рядом со скриптом
+    a = [int(s) for s in f]      # читаем все числа в список (по одному в строке)
 
-# максимум среди пятизначных чисел, оканчивающихся на 3
-# abs() учитывает отрицательные числа: abs(-107) % 10 == 7
-maxn = max((abs(x) for x in a if 9999 < abs(x) < 100000 and abs(x) % 10 == 3),
-           default=0)
+# Опорное значение: максимум среди пятизначных чисел, оканчивающихся на 3.
+# abs() нужен для отрицательных чисел: abs(-107) % 10 == 7.
+maxn = max((abs(x) for x in a
+            if 9999 < abs(x) < 100000 and abs(x) % 10 == 3),
+           default=0)            # default — если подходящих чисел нет
 
 ans = []
-for i in range(len(a) - 2):
-    t = a[i:i + 3]
+for i in range(len(a) - 2):      # i — индекс первого элемента тройки
+    t = a[i:i + 3]               # три подряд идущих числа
     if any(abs(x) % 10 == 3 for x in t) and sum(t) <= maxn:
-        ans.append(sum(t))
+        ans.append(sum(t))       # запоминаем сумму подходящей тройки
 
-print(len(ans), max(ans) if ans else 0)
+print(len(ans), max(ans) if ans else 0)   # количество троек и максимум суммы

@@ -17,14 +17,17 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html" class='active'>№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html" class='active'>№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 17. Тройки чисел в файле</h2>
 <p class="small">Два прохода по файлу: сначала опорное число, затем тройки подряд.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
@@ -32,22 +35,23 @@ try {
 <p>1) Считываем файл в список. 2) Ищем максимальное число, удовлетворяющее условию (например, пятизначное, оканчивающееся на 3). 3) Перебираем <code>a[i:i+3]</code> и считаем подходящие тройки.</p>
 <p>Положите файл <code>17.txt</code> рядом со скриптом (в Colab — загрузите через левое меню «Файлы»). Файл к каждой задаче — в разделе практики ниже.</p>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 17. Тройки подряд в файле
-with open(&#x27;17.txt&#x27;) as f:
-    a = [int(s) for s in f]
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 17. Тройки подряд в файле
+with open(&#x27;17.txt&#x27;) as f:        # файл скачайте и положите рядом со скриптом
+    a = [int(s) for s in f]      # читаем все числа в список (по одному в строке)
 
-# максимум среди пятизначных чисел, оканчивающихся на 3
-# abs() учитывает отрицательные числа: abs(-107) % 10 == 7
-maxn = max((abs(x) for x in a if 9999 &lt; abs(x) &lt; 100000 and abs(x) % 10 == 3),
-           default=0)
+# Опорное значение: максимум среди пятизначных чисел, оканчивающихся на 3.
+# abs() нужен для отрицательных чисел: abs(-107) % 10 == 7.
+maxn = max((abs(x) for x in a
+            if 9999 &lt; abs(x) &lt; 100000 and abs(x) % 10 == 3),
+           default=0)            # default — если подходящих чисел нет
 
 ans = []
-for i in range(len(a) - 2):
-    t = a[i:i + 3]
+for i in range(len(a) - 2):      # i — индекс первого элемента тройки
+    t = a[i:i + 3]               # три подряд идущих числа
     if any(abs(x) % 10 == 3 for x in t) and sum(t) &lt;= maxn:
-        ans.append(sum(t))
+        ans.append(sum(t))       # запоминаем сумму подходящей тройки
 
-print(len(ans), max(ans) if ans else 0)</code></pre></div>
+print(len(ans), max(ans) if ans else 0)   # количество троек и максимум суммы</code></pre></div>
 <a class="colab" data-colab="task17.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task17.py" download>Скачать .py</a>
 <h2 id="practice">Практика — решите сами</h2>
 <p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>

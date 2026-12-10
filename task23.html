@@ -17,48 +17,51 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html" class='active'>№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html" class='active'>№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 23. Исполнитель: число программ</h2>
 <p class="small">Пути в графе состояний с запрещёнными точками.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
 <h2>Идея</h2>
 <p>Рекурсия <code>f(s, e)</code>: сколько способов дойти из <code>s</code> до <code>e</code>. Запрещённая точка возвращает 0, достигнутая цель — 1, дальше цели — 0. Если траектория должна содержать промежуточную точку, ответ = произведение <code>f(старт, точка) * f(точка, финиш)</code>.</p>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 23. Исполнитель: сколько программ приводят к результату
-from functools import lru_cache
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 23. Исполнитель: сколько программ приводят к результату
+from functools import lru_cache      # кэш сильно ускоряет рекурсию
 
 # А) +1, +3, в квадрат; из 3 в 20, не заходя в 16
-@lru_cache(None)
+@lru_cache(None)             # запоминаем результаты для каждой пары (s, e)
 def f(s, e):
-    if s == 16:
+    if s == 16:              # запрещённая точка — путей через неё нет
         return 0
-    if s == e:
+    if s == e:               # пришли в цель — это один способ
         return 1
-    if s &gt; e:
+    if s &gt; e:                # перескочили цель — дальше идти некуда
         return 0
-    return f(s + 1, e) + f(s + 3, e) + f(s ** 2, e)
+    return f(s + 1, e) + f(s + 3, e) + f(s ** 2, e)   # сумма по всем ходам
 
-print(f(3, 20) * f(20, 26))
+print(f(3, 20) * f(20, 26))  # два обязательных участка: пути перемножаются
 
 # Б) -2, -3, целая часть от деления на 5; из 41 в 5, не заходя в 20
 @lru_cache(None)
 def g(s, e):
-    if s == 20:
+    if s == 20:              # запрещённая точка
         return 0
-    if s == e:
+    if s == e:               # цель достигнута
         return 1
-    if s &lt; e:
+    if s &lt; e:                # уменьшаем число, значит s &lt; e — уже не догнать
         return 0
-    return g(s - 2, e) + g(s - 3, e) + g(s // 5, e)
+    return g(s - 2, e) + g(s - 3, e) + g(s // 5, e)   # три возможных хода
 
-print(g(41, 10) * g(10, 5))</code></pre></div>
+print(g(41, 10) * g(10, 5))  # снова произведение двух участков</code></pre></div>
 <a class="colab" data-colab="task23.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task23.py" download>Скачать .py</a>
 <h2 id="practice">Практика — решите сами</h2>
 <p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>

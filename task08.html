@@ -17,57 +17,116 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/prism/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="assets/prism/prism-core.min.js"></script>
+<script defer src="assets/prism/prism-python.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов · 398 задач с автопроверкой · учебная часть · поиск, фильтры и режим тренировки</p>
+<p>11 шаблонов · 398 задач с автопроверкой · теория · поиск, фильтры и режим тренировки</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Учебная часть</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html" class='active'>№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="theory.html">Теория</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html" class='active'>№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button></div></nav>
 <main><h2 style="margin-top:0">Задание 8. Перебор слов, чисел и номеров</h2>
 <p class="small">Три типа: посчитать слова, посчитать числа, найти номер слова в списке.</p>
 <p class="small"><a href="theory.html">Шпаргалка по Python и типичные ошибки →</a></p>
 <h2>Идея</h2>
 <ul><li>Слова: вложенные циклы по буквам алфавита.</li><li>Числа: первая цифра не 0 — обязательная проверка <code>s[0] != '0'</code>.</li><li>Номер слова: счётчик увеличивается <b>для каждого</b> слова, а условие проверяется при уже увеличенном счётчике.</li></ul>
 <div class="warn">Буквы в списке идут в <b>алфавитном порядке</b> — он не всегда совпадает с порядком в условии. И следите, чтобы количество букв в списке совпадало с условием.</div>
+<div class="warn"><b>Число не может начинаться с 0.</b> Если в задаче речь о числах, ведущий ноль запрещён — добавляйте проверку <code>w[0] != '0'</code> (или <code>p[0] != '0'</code> для <code>permutations</code>). Для слов и кодов ведущий 0 разрешён. Это самая частая ошибка в задании 8.</div>
 <h2>Шаблон</h2>
-<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 8. Перебор слов / чисел / номер в списке
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code class="language-python"># Задание 8. Перебор слов / чисел / номер в списке
+#
+# ! ВАЖНО: если в задаче речь о ЧИСЛАХ, первая цифра не может быть 0.
+#   Для слов и кодов ведущий 0 разрешён. Это самая частая ошибка в задании 8.
 
 # А) Сколько трёхбуквенных слов из алфавита РАЗГ начинаются с Р, З или Г
-alf = &#x27;РАЗГ&#x27;
-cnt = 0
-for a in alf:
-    for b in alf:
-        for c in alf:
-            if a in &#x27;РЗГ&#x27;:
-                cnt += 1
+alf = &#x27;РАЗГ&#x27;                 # алфавит из условия
+cnt = 0                      # счётчик подходящих слов
+for a in alf:                # 1-я буква
+    for b in alf:            # 2-я буква
+        for c in alf:        # 3-я буква
+            if a in &#x27;РЗГ&#x27;:   # слово начинается с Р, З или Г
+                cnt += 1     # нашли ещё одно слово
 print(cnt)
 
 # Б) Сколько трёхзначных чисел из цифр 01234567, первая не 0, ровно две «7»
 cnt = 0
-for a in &#x27;01234567&#x27;:
-    for b in &#x27;01234567&#x27;:
-        for c in &#x27;01234567&#x27;:
-            s = a + b + c
-            if s[0] != &#x27;0&#x27; and s.count(&#x27;7&#x27;) == 2:
+for a in &#x27;01234567&#x27;:         # 1-я цифра
+    for b in &#x27;01234567&#x27;:     # 2-я цифра
+        for c in &#x27;01234567&#x27;: # 3-я цифра
+            s = a + b + c    # собираем число в строку
+            if s[0] != &#x27;0&#x27; and s.count(&#x27;7&#x27;) == 2:   # не с нуля, ровно две семёрки
                 cnt += 1
 print(cnt)
 
 # В) Номер слова в списке (слова в алфавитном порядке!)
 # alf — последовательность из условия задания
-alf = &#x27;АГДИЛНРЯ&#x27;
+alf = &#x27;АГДИЛНРЯ&#x27;             # буквы в АЛФАВИТНОМ порядке
 cnt = 0
-for a in alf:
-    for b in alf:
-        for c in alf:
-            for d in alf:
-                for e in alf:
-                    for f in alf:
+for a in alf:                # 1-я буква
+    for b in alf:            # 2-я буква
+        for c in alf:        # 3-я буква
+            for d in alf:    # 4-я буква
+                for e in alf:        # 5-я буква
+                    for f in alf:    # 6-я буква
                         w = a + b + c + d + e + f
-                        cnt += 1
+                        cnt += 1                 # номер текущего слова
                         if w[0] != &#x27;Я&#x27; and w.count(&#x27;Д&#x27;) == 3 and cnt % 2 == 0:
-                            print(cnt, w)</code></pre></div>
+                            print(cnt, w)        # номер и само слово
+
+# Г) То же самое через itertools.product (удобно для длинных слов)
+# Пример: слова из букв Ц, И, Т, Р, У, С (в алфавитном порядке: И, Р, С, Т, У, Ц),
+# длина 5. Найти номер последнего слова, где ровно 2 буквы И и нет «ЦЦ» рядом.
+from itertools import product
+
+cnt, ans = 0, 0
+for i in product(&#x27;ИРСТУЦ&#x27;, repeat=5):   # все 5-буквенные слова по порядку
+    w = &#x27;&#x27;.join(i)                       # кортеж букв -&gt; строка
+    cnt += 1                             # номер слова в списке
+    if w.count(&#x27;И&#x27;) == 2 and &#x27;ЦЦ&#x27; not in w:
+        ans = cnt                        # запоминаем последний подходящий номер
+print(ans)
+
+# Д) Перестановки без повторений: itertools.permutations
+# Пример: сколько пятизначных чисел можно составить из цифр 1,2,3,4,5 без повторов,
+# чтобы число было чётным и первая цифра была нечётной.
+from itertools import permutations
+
+cnt = 0
+for p in permutations(&#x27;12345&#x27;, 5):       # все перестановки длины 5
+    a, b, c, d, e = p                    # раскладываем перестановку по цифрам
+    if a in &#x27;135&#x27; and e in &#x27;24&#x27;:         # первая нечётная, последняя чётная
+        cnt += 1
+print(cnt)
+
+# Е) ЧИСЛО НЕ МОЖЕТ НАЧИНАТЬСЯ С 0 — частая ошибка!
+# Если в условии сказано «число», ведущий ноль запрещён: нужна проверка w[0] != &#x27;0&#x27;.
+# Если сказано «слово» или «код», ведущий ноль разрешён — проверка не нужна.
+from itertools import product, permutations
+
+# Числа: цифры 0,1,2,3, длина 4, цифры могут повторяться
+cnt = 0
+for w in product(&#x27;0123&#x27;, repeat=4):      # все наборы по 4 цифры
+    if w[0] == &#x27;0&#x27;:                      # ведущий ноль =&gt; это уже не четырёхзначное число
+        continue                         # пропускаем такой набор
+    cnt += 1
+print(cnt)                               # 3 * 4 * 4 * 4 = 192
+
+# Те же наборы, но это «коды», а не числа: ведущий 0 разрешён
+cnt = 0
+for w in product(&#x27;0123&#x27;, repeat=4):
+    cnt += 1                             # считаем ВСЕ наборы, без проверки
+print(cnt)                               # 4 ** 4 = 256
+
+# Перестановки: цифры 0,1,2,3 без повторов — сколько четырёхзначных чисел?
+cnt = 0
+for p in permutations(&#x27;0123&#x27;):           # все перестановки четырёх цифр
+    if p[0] == &#x27;0&#x27;:                      # та же проверка, иначе лишние 6 вариантов
+        continue
+    cnt += 1
+print(cnt)                               # 24 - 6 = 18</code></pre></div>
 <a class="colab" data-colab="task08.ipynb" href="#">Открыть в Colab</a><a class="download" href="templates/task08.py" download>Скачать .py</a>
 <h2 id="practice">Практика — решите сами</h2>
 <p class="small">Задачи основной волны 2023–2026, досрочных волн, апробации, пересдач и резервных дней с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
